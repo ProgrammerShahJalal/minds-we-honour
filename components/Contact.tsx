@@ -6,18 +6,18 @@ export function Contact() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-10 rounded-[2rem] bg-white p-8 sm:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:p-12">
           <div>
-            <p className="section-label">Suggest a guest</p>
-            <h2 className="mt-7 max-w-2xl text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl">
+            <p className="section-label" data-reveal="text">Suggest a guest</p>
+            <h2 className="mt-7 max-w-2xl text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl" data-reveal="heading-line">
               Know someone with a story worth sharing?
             </h2>
-            <p className="mt-8 max-w-xl text-base leading-8 text-[#223038]/76">
+            <p className="mt-8 max-w-xl text-base leading-8 text-[#223038]/76" data-reveal="text" style={{ ["--reveal-delay" as string]: "120ms" }}>
               I would love to hear about founders, business owners, and
               thoughtful people whose journeys could inspire others. Send a name,
               a short note, or an introduction.
             </p>
           </div>
 
-          <div className="lg:justify-self-end">
+          <div className="lg:justify-self-end" data-reveal="text" style={{ ["--reveal-delay" as string]: "160ms" }}>
             <p className="text-[0.72rem] font-medium uppercase tracking-[0.16em] text-[#223038]/50">
               Get in touch
             </p>

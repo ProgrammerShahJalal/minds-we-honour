@@ -8,7 +8,7 @@ export function MeetHost() {
   return (
     <section id="host" className="px-5 py-18 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:items-center lg:gap-16">
-        <div className="relative">
+        <div className="relative" data-reveal="photo">
           <div
             className="absolute -left-4 top-6 hidden h-28 w-28 rounded-full border border-[#0B98FF]/25 sm:block"
             aria-hidden="true"
@@ -24,29 +24,29 @@ export function MeetHost() {
         </div>
 
         <div>
-          <p className="section-label">Meet the host</p>
-          <h2 className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl">
+          <p className="section-label" data-reveal="text">Meet the host</p>
+          <h2 className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl" data-reveal="heading-line">
             Hi, I am Shah Jalal.
           </h2>
-          <p className="mt-4 text-base font-medium text-[#223038]/72">
+          <p className="mt-4 text-base font-medium text-[#223038]/72" data-reveal="text" style={{ ["--reveal-delay" as string]: "100ms" }}>
             {site.host.role}
           </p>
-          <p className="mt-1 text-base text-[#223038]/62">
+          <p className="mt-1 text-base text-[#223038]/62" data-reveal="text" style={{ ["--reveal-delay" as string]: "120ms" }}>
             {site.host.location}
           </p>
 
-          <p className="mt-8 max-w-2xl text-base leading-8 text-[#223038]/78">
+          <p className="mt-8 max-w-2xl text-base leading-8 text-[#223038]/78" data-reveal="text" style={{ ["--reveal-delay" as string]: "160ms" }}>
             {site.host.bio}
           </p>
 
-          <div className="mt-8 border-l-2 border-[#77BAFF] pl-5">
+          <div className="mt-8 border-l-2 border-[#77BAFF] pl-5" data-reveal="text" style={{ ["--reveal-delay" as string]: "220ms" }}>
             <p className="text-sm leading-7 text-[#223038]/68">
               I believe good conversations can open doors, build trust, and leave
               people with something useful to carry forward.
             </p>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="mt-10 flex flex-wrap gap-3" data-reveal="text" style={{ ["--reveal-delay" as string]: "280ms" }}>
             <a
               href={site.host.linkedin}
               target="_blank"

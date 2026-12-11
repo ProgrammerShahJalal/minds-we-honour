@@ -14,19 +14,19 @@ export function UpcomingConversation() {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="section-label">Upcoming conversation</p>
-            <h2 className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl">
+            <p className="section-label" data-reveal="text">Upcoming conversation</p>
+            <h2 className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl" data-reveal="heading-line">
               The next conversation.
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-7 text-[#223038]/68">
+          <p className="max-w-md text-sm leading-7 text-[#223038]/68" data-reveal="text" style={{ ["--reveal-delay" as string]: "120ms" }}>
             One guest at a time, with space for a real story and a thoughtful
             exchange.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-8 rounded-[2rem] border border-[#223038]/8 bg-white p-6 sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10 lg:p-10">
-          <div>
+        <div className="mt-12 grid gap-8 rounded-[2rem] border border-[#223038]/8 bg-white p-6 sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10 lg:p-10" data-reveal="card">
+          <div data-reveal="photo">
             <Photo
               src={photo}
               name={guest.name}

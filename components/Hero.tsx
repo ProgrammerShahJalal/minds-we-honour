@@ -12,18 +12,30 @@ export function Hero() {
     <section className="overflow-hidden px-5 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8 lg:pb-24 lg:pt-16">
       <div className="mx-auto grid max-w-7xl items-end gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-10">
         <div className="max-w-2xl">
-          <p className="section-label">{site.name}</p>
+          <p className="section-label" data-reveal="text">{site.name}</p>
           <h1 className="mt-7 text-[2.5rem] leading-[0.96] text-[#223038] sm:text-[3.5rem] lg:text-[4.5rem]">
-            <span className="block">Real conversations.</span>
-            <span className="block">Real journeys.</span>
-            <span className="block text-[#0B98FF]">Real lessons.</span>
+            <span className="block overflow-hidden">
+              <span className="block" data-reveal="heading-line" style={{ ["--reveal-delay" as string]: "40ms" }}>
+                Real conversations.
+              </span>
+            </span>
+            <span className="block overflow-hidden">
+              <span className="block" data-reveal="heading-line" style={{ ["--reveal-delay" as string]: "140ms" }}>
+                Real journeys.
+              </span>
+            </span>
+            <span className="block overflow-hidden">
+              <span className="block text-[#0B98FF]" data-reveal="heading-line" style={{ ["--reveal-delay" as string]: "240ms" }}>
+                Real lessons.
+              </span>
+            </span>
           </h1>
-          <p className="mt-8 max-w-xl text-base leading-8 text-[#223038]/78 sm:text-lg">
+          <p className="mt-8 max-w-xl text-base leading-8 text-[#223038]/78 sm:text-lg" data-reveal="text" style={{ ["--reveal-delay" as string]: "220ms" }}>
             I sit down with founders, business owners, and interesting people
             for relaxed 25-minute conversations about their work, experience,
             challenges, and the lessons behind their journey.
           </p>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center" data-reveal="text" style={{ ["--reveal-delay" as string]: "320ms" }}>
             <a
               href="#guests"
               className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#223038] px-7 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#31444f]"
@@ -39,13 +51,13 @@ export function Hero() {
               Suggest a Guest
             </a>
           </div>
-          <div className="mt-10 flex items-center gap-4 text-sm text-[#223038]/62">
+          <div className="mt-10 flex items-center gap-4 text-sm text-[#223038]/62" data-reveal="text" style={{ ["--reveal-delay" as string]: "400ms" }}>
             <span className="h-px w-10 bg-[#223038]/20" aria-hidden="true" />
             <p>One guest. One conversation. A story worth hearing.</p>
           </div>
         </div>
 
-        <div className="relative">
+        <div className="relative" data-reveal="photo" style={{ ["--reveal-delay" as string]: "120ms" }}>
           <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0B98FF] to-[#77BAFF] px-5 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
             <div
               className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full border border-white/20"

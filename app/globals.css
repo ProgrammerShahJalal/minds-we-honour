@@ -113,6 +113,158 @@
     background: #0b98ff;
     flex-shrink: 0;
   }
+
+  .about-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #ffffff;
+    padding: 1.5rem;
+    box-shadow: 0 1px 2px rgba(34, 48, 56, 0.04);
+    transition:
+      transform 0.28s ease,
+      box-shadow 0.28s ease;
+  }
+
+  .about-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1px;
+    background: linear-gradient(160deg, rgba(11, 152, 255, 0.28), rgba(119, 186, 255, 0.14) 45%, rgba(119, 186, 255, 0.38));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.9;
+  }
+
+  .about-card::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 3px;
+    background: linear-gradient(90deg, rgba(11, 152, 255, 0.35), rgba(119, 186, 255, 0.35));
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  .about-card-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      220px circle at var(--mx, 50%) var(--my, 30%),
+      rgba(11, 152, 255, 0.12),
+      rgba(255, 255, 255, 0) 62%
+    );
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    pointer-events: none;
+  }
+
+  .about-card:hover,
+  .about-card:focus-within,
+  .about-card.is-center {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(11, 152, 255, 0.12);
+  }
+
+  .about-card:hover::before,
+  .about-card:focus-within::before,
+  .about-card.is-center::before {
+    background: linear-gradient(160deg, #0b98ff, #77baff 55%, #77baff);
+    opacity: 1;
+  }
+
+  .about-card:hover::after,
+  .about-card:focus-within::after,
+  .about-card.is-center::after {
+    height: 4px;
+    opacity: 1;
+    background: linear-gradient(90deg, #0b98ff, #77baff);
+  }
+
+  .about-card:hover .about-card-glow,
+  .about-card:focus-within .about-card-glow,
+  .about-card.is-center .about-card-glow {
+    opacity: 1;
+  }
+
+  .draw-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .draw-underline svg {
+    position: absolute;
+    left: -2%;
+    bottom: -0.18em;
+    width: 104%;
+    height: 0.45em;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .draw-underline path {
+    stroke: #0b98ff;
+    stroke-width: 6;
+    stroke-linecap: round;
+    fill: none;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  html[data-js="true"]:not([data-reduce-motion="true"]) .draw-underline.is-visible path {
+    animation: underline-draw 850ms ease-out forwards;
+    animation-delay: 250ms;
+  }
+
+  html[data-js="true"][data-reduce-motion="true"] .draw-underline path,
+  html:not([data-js="true"]) .draw-underline path {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes underline-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+html[data-js="true"]:not([data-reduce-motion="true"]) [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms ease-out,
+    transform 700ms ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html[data-js="true"]:not([data-reduce-motion="true"]) [data-reveal="photo"] {
+  transform: scale(1.04);
+}
+
+html[data-js="true"]:not([data-reduce-motion="true"]) [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+html[data-js="true"]:not([data-reduce-motion="true"]) [data-reveal="heading-line"] {
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    opacity 700ms ease-out,
+    transform 700ms ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html[data-js="true"]:not([data-reduce-motion="true"]) [data-reveal="heading-line"].is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
