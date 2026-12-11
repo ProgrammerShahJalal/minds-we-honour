@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
 
@@ -13,13 +14,15 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-[#223038]/8 bg-[#F5F5F5]/92 backdrop-blur-sm">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="group shrink-0">
-          <p className="text-[1.2rem] font-semibold leading-none tracking-[-0.04em] text-[#223038] sm:text-[1.35rem]">
-            Minds We Honour
-          </p>
-          <p className="mt-1 text-[0.72rem] font-medium tracking-[0.08em] text-[#223038]/65">
-            {site.tagline}
-          </p>
+        <Link href="/" className="group shrink-0" aria-label="Minds We Honour home">
+          <Image
+            src="/logo.svg"
+            alt="Minds We Honour, conversations by Shah Jalal"
+            width={195}
+            height={52}
+            priority
+            className="h-11 w-auto sm:h-[3.25rem]"
+          />
         </Link>
 
         <nav
