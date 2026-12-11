@@ -27,9 +27,22 @@ export function Contact() {
             >
               {site.email}
             </a>
+            <p className="mt-3 text-sm text-[#223038]/68">
+              WhatsApp:{" "}
+              <a
+                href={site.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#223038] underline decoration-[#77BAFF] decoration-2 underline-offset-4 transition-colors duration-200 hover:text-[#0B98FF]"
+              >
+                {site.whatsappNumber}
+              </a>
+            </p>
             <div className="mt-8">
               <a
-                href={site.mailto}
+                href={site.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#223038] px-7 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#31444f]"
               >
                 Suggest a Guest

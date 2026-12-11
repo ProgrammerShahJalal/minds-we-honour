@@ -42,7 +42,9 @@ export function ForFutureGuests() {
             built around your comfort.
           </p>
           <a
-            href={site.mailto}
+            href={site.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-10 inline-flex min-h-11 items-center justify-center rounded-full bg-[#223038] px-7 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#31444f]"
           >
             Suggest a Guest

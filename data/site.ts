@@ -1,6 +1,6 @@
 export const site = {
   name: "Minds We Honour",
-  tagline: "Conversations by Md Shah Jalal",
+  tagline: "Conversations by Shah Jalal",
   headline: "Real conversations. Real journeys. Real lessons.",
   description:
     "Minds We Honour is a small series of relaxed 25-minute conversations with founders, business owners and interesting people, hosted by Md Shah Jalal.",
@@ -10,6 +10,9 @@ export const site = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
   email: "shah.jalal.ju.bd@gmail.com",
+  whatsappNumber: "+8801303856860",
+  whatsapp:
+    "https://wa.me/8801303856860?text=Hi%20Shah%20Jalal%2C%20I%20would%20like%20to%20suggest%20a%20guest%20for%20Minds%20We%20Honour.",
   mailto:
     "mailto:shah.jalal.ju.bd@gmail.com?subject=Guest%20suggestion%20for%20Minds%20We%20Honour",
   host: {
@@ -30,9 +33,9 @@ export const site = {
   },
   socials: {
     linkedin: "https://www.linkedin.com/in/ProgrammerShahJalal/",
-    facebook: "",
-    instagram: "",
-    youtube: "",
+    facebook: "https://www.facebook.com/shahjalal.programmer/",
+    instagram: "https://www.instagram.com/shahjalal.programmer/",
+    youtube: "https://www.youtube.com/@shahjalal_programmer/",
   },
 } as const;
 

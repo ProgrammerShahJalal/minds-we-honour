@@ -31,7 +31,9 @@ export function Hero() {
               Meet the Guests
             </a>
             <a
-              href={site.mailto}
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#223038]/20 px-7 py-3 text-sm font-medium text-[#223038] transition-colors duration-200 hover:border-[#223038]/40 hover:bg-white"
             >
               Suggest a Guest

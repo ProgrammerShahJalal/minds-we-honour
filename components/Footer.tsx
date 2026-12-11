@@ -1,6 +1,6 @@
 import { site } from "@/data/site";
 
-const socialItems = [
+const socialItems: { label: string; href: string }[] = [
   { label: "LinkedIn", href: site.socials.linkedin },
   { label: "Facebook", href: site.socials.facebook },
   { label: "Instagram", href: site.socials.instagram },
