@@ -37,10 +37,10 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <a
             href={site.mailto}
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#223038] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#31444f]"
+            className="hidden min-h-11 items-center justify-center rounded-full bg-[#223038] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#31444f] sm:inline-flex"
           >
             Suggest a Guest
           </a>
@@ -71,6 +71,12 @@ export function Header() {
                     {link.label}
                   </a>
                 ))}
+                <a
+                  href={site.mailto}
+                  className="mt-2 inline-flex min-h-11 items-center justify-center rounded-full bg-[#223038] px-4 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#31444f] sm:hidden"
+                >
+                  Suggest a Guest
+                </a>
               </nav>
             </div>
           </details>
