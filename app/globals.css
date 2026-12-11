@@ -217,9 +217,24 @@
     stroke-dashoffset: 1;
   }
 
+  .ah-visual {
+    display: inline;
+  }
+
+  .ah-word-wrap {
+    display: inline-block;
+    vertical-align: baseline;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+
+  .ah-word {
+    display: inline-block;
+  }
+
   html[data-js="true"]:not([data-reduce-motion="true"]) .draw-underline.is-visible path {
     animation: underline-draw 850ms ease-out forwards;
-    animation-delay: 250ms;
+    animation-delay: var(--underline-delay, 700ms);
   }
 
   html[data-js="true"][data-reduce-motion="true"] .draw-underline path,
@@ -253,16 +268,17 @@ html[data-js="true"]:not([data-reduce-motion="true"]) [data-reveal].is-visible {
   transform: translateY(0) scale(1);
 }
 
-html[data-js="true"]:not([data-reduce-motion="true"]) [data-reveal="heading-line"] {
+html[data-js="true"]:not([data-reduce-motion="true"]) .ah-heading .ah-word {
   opacity: 0;
-  transform: translateY(100%);
+  transform: translateY(0.6em);
   transition:
-    opacity 700ms ease-out,
-    transform 700ms ease-out;
-  transition-delay: var(--reveal-delay, 0ms);
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--word-delay, 0ms);
+  will-change: opacity, transform;
 }
 
-html[data-js="true"]:not([data-reduce-motion="true"]) [data-reveal="heading-line"].is-visible {
+html[data-js="true"]:not([data-reduce-motion="true"]) .ah-heading.is-visible .ah-word {
   opacity: 1;
   transform: translateY(0);
 }

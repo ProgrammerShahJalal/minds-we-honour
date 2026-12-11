@@ -1,3 +1,5 @@
+import { AnimatedHeading } from "@/components/AnimatedHeading";
+
 const steps = [
   {
     number: "01",
@@ -28,9 +30,12 @@ export function HowItWorks() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,1.45fr)] lg:items-end">
           <div>
             <p className="section-label" data-reveal="text">How it works</p>
-            <h2 className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl" data-reveal="heading-line">
+            <AnimatedHeading
+              as="h2"
+              className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl"
+            >
               Simple, clear, and respectful.
-            </h2>
+            </AnimatedHeading>
           </div>
           <p className="max-w-2xl text-base leading-8 text-[#223038]/76 lg:justify-self-end" data-reveal="text" style={{ ["--reveal-delay" as string]: "120ms" }}>
             The format is meant to feel easy from the first message to the final

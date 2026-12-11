@@ -1,3 +1,5 @@
+import { AnimatedHeading } from "@/components/AnimatedHeading";
+
 const points = [
   {
     number: "01",
@@ -42,35 +44,20 @@ export function About() {
           <p className="section-label justify-center" data-reveal="text">
             About the series
           </p>
-          <h2 className="mt-7 text-3xl leading-[1.08] text-[#223038] sm:text-4xl lg:text-5xl">
-            <span className="block overflow-hidden">
-              <span
-                className="block"
-                data-reveal="heading-line"
-                style={{ ["--reveal-delay" as string]: "0ms" }}
-              >
-                A small series with a
+          <AnimatedHeading
+            as="h2"
+            className="mt-7 text-3xl leading-[1.08] text-[#223038] sm:text-4xl lg:text-5xl"
+          >
+            <span className="block">A small series with a</span>
+            <span className="block">
+              <span className="draw-underline text-[#0B98FF]">
+                simple belief.
+                <svg viewBox="0 0 320 40" aria-hidden="true" focusable="false">
+                  <path d="M5 28 C 55 18, 95 36, 145 24 C 190 14, 235 34, 315 20" />
+                </svg>
               </span>
             </span>
-            <span className="block overflow-hidden">
-              <span
-                className="block"
-                data-reveal="heading-line"
-                style={{ ["--reveal-delay" as string]: "120ms" }}
-              >
-                <span
-                  className="draw-underline text-[#0B98FF]"
-                  data-reveal="text"
-                  style={{ ["--reveal-delay" as string]: "120ms" }}
-                >
-                  simple belief.
-                  <svg viewBox="0 0 320 40" aria-hidden="true" focusable="false">
-                    <path d="M5 28 C 55 18, 95 36, 145 24 C 190 14, 235 34, 315 20" />
-                  </svg>
-                </span>
-              </span>
-            </span>
-          </h2>
+          </AnimatedHeading>
           <p
             className="mx-auto mt-8 max-w-2xl text-base leading-8 text-[#223038]/76 sm:text-lg"
             data-reveal="text"

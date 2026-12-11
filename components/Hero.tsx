@@ -2,6 +2,7 @@ import { Photo } from "@/components/Photo";
 import { getPublicImage } from "@/lib/images";
 import { site } from "@/data/site";
 import { getUpcomingGuest } from "@/data/guests";
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 
 export function Hero() {
   const guest = getUpcomingGuest();
@@ -13,23 +14,15 @@ export function Hero() {
       <div className="mx-auto grid max-w-7xl items-end gap-12 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-10">
         <div className="max-w-2xl">
           <p className="section-label" data-reveal="text">{site.name}</p>
-          <h1 className="mt-7 text-[2.5rem] leading-[0.96] text-[#223038] sm:text-[3.5rem] lg:text-[4.5rem]">
-            <span className="block overflow-hidden">
-              <span className="block" data-reveal="heading-line" style={{ ["--reveal-delay" as string]: "40ms" }}>
-                Real conversations.
-              </span>
-            </span>
-            <span className="block overflow-hidden">
-              <span className="block" data-reveal="heading-line" style={{ ["--reveal-delay" as string]: "140ms" }}>
-                Real journeys.
-              </span>
-            </span>
-            <span className="block overflow-hidden">
-              <span className="block text-[#0B98FF]" data-reveal="heading-line" style={{ ["--reveal-delay" as string]: "240ms" }}>
-                Real lessons.
-              </span>
-            </span>
-          </h1>
+          <AnimatedHeading
+            as="h1"
+            immediate
+            className="mt-7 text-[2.5rem] leading-[0.96] text-[#223038] sm:text-[3.5rem] lg:text-[4.5rem]"
+          >
+            <span className="block">Real conversations.</span>
+            <span className="block">Real journeys.</span>
+            <span className="block text-[#0B98FF]">Real lessons.</span>
+          </AnimatedHeading>
           <p className="mt-8 max-w-xl text-base leading-8 text-[#223038]/78 sm:text-lg" data-reveal="text" style={{ ["--reveal-delay" as string]: "220ms" }}>
             I sit down with founders, business owners, and interesting people
             for relaxed 25-minute conversations about their work, experience,

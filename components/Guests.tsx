@@ -1,5 +1,6 @@
 import { GuestCard } from "@/components/GuestCard";
 import { guests } from "@/data/guests";
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 
 export function Guests() {
   return (
@@ -11,9 +12,12 @@ export function Guests() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-end">
           <div>
             <p className="section-label" data-reveal="text">Guests</p>
-            <h2 className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl" data-reveal="heading-line">
+            <AnimatedHeading
+              as="h2"
+              className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl"
+            >
               People whose journeys are worth hearing.
-            </h2>
+            </AnimatedHeading>
           </div>
           <p className="max-w-2xl text-base leading-8 text-[#223038]/76 lg:justify-self-end" data-reveal="text" style={{ ["--reveal-delay" as string]: "120ms" }}>
             Every conversation starts with curiosity and respect. This is a

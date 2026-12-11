@@ -1,6 +1,7 @@
 import { Photo } from "@/components/Photo";
 import { getPublicImage } from "@/lib/images";
 import { getUpcomingGuest } from "@/data/guests";
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 
 export function UpcomingConversation() {
   const guest = getUpcomingGuest();
@@ -15,9 +16,12 @@ export function UpcomingConversation() {
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="section-label" data-reveal="text">Upcoming conversation</p>
-            <h2 className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl" data-reveal="heading-line">
+            <AnimatedHeading
+              as="h2"
+              className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl"
+            >
               The next conversation.
-            </h2>
+            </AnimatedHeading>
           </div>
           <p className="max-w-md text-sm leading-7 text-[#223038]/68" data-reveal="text" style={{ ["--reveal-delay" as string]: "120ms" }}>
             One guest at a time, with space for a real story and a thoughtful

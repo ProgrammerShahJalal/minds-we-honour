@@ -1,6 +1,7 @@
 import { Photo } from "@/components/Photo";
 import { getPublicImage } from "@/lib/images";
 import { site } from "@/data/site";
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 
 export function MeetHost() {
   const photo = getPublicImage("host", site.host.photoSlug);
@@ -25,9 +26,12 @@ export function MeetHost() {
 
         <div>
           <p className="section-label" data-reveal="text">Meet the host</p>
-          <h2 className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl" data-reveal="heading-line">
+          <AnimatedHeading
+            as="h2"
+            className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl"
+          >
             Hi, I am Shah Jalal.
-          </h2>
+          </AnimatedHeading>
           <p className="mt-4 text-base font-medium text-[#223038]/72" data-reveal="text" style={{ ["--reveal-delay" as string]: "100ms" }}>
             {site.host.role}
           </p>

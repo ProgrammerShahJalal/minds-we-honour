@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { AnimatedHeading } from "@/components/AnimatedHeading";
 
 const notes = [
   {
@@ -33,9 +34,12 @@ export function ForFutureGuests() {
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div>
           <p className="section-label" data-reveal="text">For future guests</p>
-          <h2 className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl" data-reveal="heading-line">
+          <AnimatedHeading
+            as="h2"
+            className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl"
+          >
             A good conversation should feel easy to say yes to.
-          </h2>
+          </AnimatedHeading>
           <p className="mt-8 max-w-md text-base leading-8 text-[#223038]/76" data-reveal="text" style={{ ["--reveal-delay" as string]: "120ms" }}>
             If you have a story, lesson, or journey others can learn from, I
             would be glad to hear it. The format is simple, respectful, and
