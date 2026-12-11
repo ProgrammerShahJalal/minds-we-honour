@@ -1,0 +1,58 @@
+import { site } from "@/data/site";
+
+const socialItems = [
+  { label: "LinkedIn", href: site.socials.linkedin },
+  { label: "Facebook", href: site.socials.facebook },
+  { label: "Instagram", href: site.socials.instagram },
+  { label: "YouTube", href: site.socials.youtube },
+];
+
+export function Footer() {
+  return (
+    <footer className="border-t border-[#223038]/10 px-5 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p className="text-2xl font-semibold tracking-[-0.04em] text-[#223038]">
+            {site.name}
+          </p>
+          <p className="mt-2 text-sm font-medium text-[#223038]/68">
+            {site.tagline}
+          </p>
+          <p className="mt-5 text-base text-[#223038]/72">
+            {site.headline}
+          </p>
+        </div>
+
+        <div className="lg:text-right">
+          <p className="text-[0.72rem] font-medium uppercase tracking-[0.16em] text-[#223038]/50">
+            Follow the conversations
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-3 lg:justify-end">
+            {socialItems.map((item) => (
+              <li key={item.label}>
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium text-[#223038] transition-colors duration-200 hover:text-[#0B98FF]"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <span className="text-sm text-[#223038]/42">
+                    {item.label}{" "}
+                    <span className="text-[0.72rem]">(coming soon)</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-sm text-[#223038]/52">
+            &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

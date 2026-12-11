@@ -1,0 +1,33 @@
+import { GuestCard } from "@/components/GuestCard";
+import { guests } from "@/data/guests";
+
+export function Guests() {
+  return (
+    <section
+      id="guests"
+      className="border-y border-[#223038]/8 bg-white px-5 py-18 sm:px-6 sm:py-24 lg:px-8"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-end">
+          <div>
+            <p className="section-label">Guests</p>
+            <h2 className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl">
+              People whose journeys are worth hearing.
+            </h2>
+          </div>
+          <p className="max-w-2xl text-base leading-8 text-[#223038]/76 lg:justify-self-end">
+            Every conversation starts with curiosity and respect. This is a
+            growing collection of people building, learning, and carrying lessons
+            others can learn from.
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          {guests.map((guest) => (
+            <GuestCard key={guest.slug} guest={guest} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
