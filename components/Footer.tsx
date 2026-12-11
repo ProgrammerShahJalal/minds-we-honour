@@ -25,7 +25,7 @@ export function Footer() {
 
         <div className="lg:text-right">
           <p className="text-[0.72rem] font-medium uppercase tracking-[0.16em] text-[#223038]/50">
-            Follow the conversations
+            Follow the Social Handles
           </p>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-3 lg:justify-end">
             {socialItems.map((item) => (
