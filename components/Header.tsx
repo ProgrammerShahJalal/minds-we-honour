@@ -18,10 +18,10 @@ export function Header() {
           <Image
             src="/logo.svg"
             alt="Minds We Honour, conversations by Shah Jalal"
-            width={195}
-            height={52}
+            width={270}
+            height={72}
             priority
-            className="h-11 w-auto sm:h-[3.25rem]"
+            className="h-14 w-auto sm:h-[4.5rem]"
           />
         </Link>
 
