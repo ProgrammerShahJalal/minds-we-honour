@@ -22,6 +22,10 @@
     scroll-behavior: smooth;
   }
 
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
   body {
     background: var(--background);
     color: var(--foreground);
@@ -73,6 +77,21 @@
 
   .skip-link:focus {
     transform: translateY(0);
+  }
+
+  .floating-glass-bar {
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 8px 30px rgba(34, 48, 56, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .floating-glass-bar {
+      background: rgba(255, 255, 255, 0.65);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(160%);
+    }
   }
 
   .section-label {

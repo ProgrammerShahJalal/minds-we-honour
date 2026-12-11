@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 
 const navLinks = [
@@ -11,47 +14,250 @@ const navLinks = [
 ];
 
 export function Header() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const isScrolled = !entry.isIntersecting;
+        setScrolled(isScrolled);
+        if (!isScrolled) {
+          setMobileOpen(false);
+        }
+      },
+      { rootMargin: "-80px 0px 0px 0px", threshold: 0 },
+    );
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = navLinks.map((link) => link.href.slice(1));
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: "-20% 0px -55% 0px",
+        threshold: 0,
+      },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const handlePointerDown = (event: MouseEvent) => {
+      const target = event.target as Node;
+      if (
+        panelRef.current?.contains(target) ||
+        menuButtonRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setMobileOpen(false);
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileOpen]);
+
+  const navLinkClass = (href: string) => {
+    const isActive = activeSection === href.slice(1);
+    return [
+      "relative inline-flex min-h-11 items-center text-sm font-medium text-[#223038]/78 transition-colors duration-200 hover:text-[#223038]",
+      "after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:bg-[#0B98FF] after:transition-opacity after:duration-200",
+      isActive ? "text-[#223038] after:opacity-100" : "after:opacity-0",
+    ].join(" ");
+  };
+
+  const mobileNavLinkClass = (href: string) => {
+    const isActive = activeSection === href.slice(1);
+    return [
+      "relative flex min-h-11 items-center rounded-lg px-3 py-3 text-sm font-medium transition-colors duration-200 hover:bg-white/60",
+      isActive ? "text-[#223038]" : "text-[#223038]/80",
+    ].join(" ");
+  };
+
   return (
-    <header className="sticky top-0 z-50 border-b border-[#223038]/8 bg-[#F5F5F5]/92 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="group shrink-0" aria-label="Minds We Honour home">
-          <Image
-            src="/logo.svg"
-            alt="Minds We Honour, conversations by Shah Jalal"
-            width={270}
-            height={72}
-            priority
-            className="h-14 w-auto sm:h-[4.5rem]"
-          />
-        </Link>
+    <>
+      <header className="border-b border-[#223038]/8 bg-[#F5F5F5]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 sm:px-6 lg:px-8">
+          <Link href="/" className="group shrink-0" aria-label="Minds We Honour home">
+            <Image
+              src="/logo.svg"
+              alt="Minds We Honour, conversations by Shah Jalal"
+              width={270}
+              height={72}
+              priority
+              className="h-14 w-auto sm:h-[4.5rem]"
+            />
+          </Link>
 
-        <nav
-          aria-label="Primary"
-          className="hidden items-center gap-7 lg:flex"
-        >
-          {navLinks.map((link) => (
+          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-sm font-medium text-[#223038]/78 transition-colors duration-200 hover:text-[#223038]"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3">
             <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-[#223038]/78 transition-colors duration-200 hover:text-[#223038]"
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden min-h-11 items-center justify-center rounded-full bg-[#223038] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#31444f] sm:inline-flex"
             >
-              {link.label}
+              Suggest a Guest
             </a>
-          ))}
-        </nav>
+            <details className="group relative lg:hidden">
+              <summary className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-full border border-[#223038]/15 text-[#223038] transition-colors duration-200 hover:border-[#223038]/30 hover:bg-white [&::-webkit-details-marker]:hidden">
+                <span className="sr-only">Open menu</span>
+                <svg
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                >
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              </summary>
+              <div className="absolute right-0 top-[calc(100%+0.75rem)] w-56 rounded-2xl border border-[#223038]/10 bg-white p-3 shadow-[0_12px_40px_rgba(34,48,56,0.08)]">
+                <nav aria-label="Mobile" className="flex flex-col">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      className="rounded-lg px-3 py-3 text-sm font-medium text-[#223038]/80 transition-colors duration-200 hover:bg-[#F5F5F5] hover:text-[#223038]"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                  <a
+                    href={site.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex min-h-11 items-center justify-center rounded-full bg-[#223038] px-4 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#31444f] sm:hidden"
+                  >
+                    Suggest a Guest
+                  </a>
+                </nav>
+              </div>
+            </details>
+          </div>
+        </div>
+      </header>
 
-        <div className="flex items-center gap-3">
+      <div ref={sentinelRef} aria-hidden="true" className="h-0 w-full" />
+
+      <div
+        className={[
+          "fixed left-1/2 z-[60] w-[calc(100%-1.5rem)] max-w-fit -translate-x-1/2 px-0",
+          "transition-all duration-200 ease-out",
+          "motion-reduce:transition-none",
+          scrolled
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-3 opacity-0",
+        ].join(" ")}
+        style={{ top: "calc(env(safe-area-inset-top, 0px) + 12px)" }}
+        aria-hidden={!scrolled}
+        inert={!scrolled ? true : undefined}
+      >
+        <div className="floating-glass-bar relative mx-auto flex h-14 items-center gap-2 rounded-2xl border border-[#223038]/10 px-2.5 shadow-[0_8px_30px_rgba(34,48,56,0.10)] sm:gap-5 sm:px-3">
           <a
-            href={site.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden min-h-11 items-center justify-center rounded-full bg-[#223038] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#31444f] sm:inline-flex"
+            href="#"
+            aria-label="Minds We Honour"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px]"
+            onClick={(event) => {
+              event.preventDefault();
+              setMobileOpen(false);
+              const reduceMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+              ).matches;
+              window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+            }}
           >
-            Suggest a Guest
+            <Image
+              src="/favicon.svg"
+              alt=""
+              width={36}
+              height={36}
+              className="h-9 w-9"
+              aria-hidden="true"
+            />
           </a>
-          <details className="group relative lg:hidden">
-            <summary className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-full border border-[#223038]/15 text-[#223038] transition-colors duration-200 hover:border-[#223038]/30 hover:bg-white [&::-webkit-details-marker]:hidden">
-              <span className="sr-only">Open menu</span>
+
+          <nav aria-label="Primary floating" className="hidden items-center gap-5 md:flex">
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} className={navLinkClass(link.href)}>
+                {link.label}
+                {activeSection === link.href.slice(1) && <span className="sr-only">(current section)</span>}
+              </a>
+            ))}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-2">
+            <a
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#223038] px-4 py-2 text-[0.8125rem] font-medium text-white transition-colors duration-200 hover:bg-[#31444f]"
+            >
+              Suggest a Guest
+            </a>
+
+            <button
+              ref={menuButtonRef}
+              type="button"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="floating-mobile-menu"
+              onClick={() => setMobileOpen((open) => !open)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-[#223038]/12 text-[#223038] transition-colors duration-200 hover:bg-white/50 md:hidden"
+            >
               <svg
                 aria-hidden="true"
                 width="20"
@@ -62,33 +268,46 @@ export function Header() {
                 strokeWidth="1.5"
                 strokeLinecap="round"
               >
-                <path d="M4 7h16M4 12h16M4 17h16" />
+                {mobileOpen ? (
+                  <path d="M6 6l12 12M18 6 6 18" />
+                ) : (
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                )}
               </svg>
-            </summary>
-            <div className="absolute right-0 top-[calc(100%+0.75rem)] w-56 rounded-2xl border border-[#223038]/10 bg-white p-3 shadow-[0_12px_40px_rgba(34,48,56,0.08)]">
-              <nav aria-label="Mobile" className="flex flex-col">
-                {navLinks.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className="rounded-lg px-3 py-3 text-sm font-medium text-[#223038]/80 transition-colors duration-200 hover:bg-[#F5F5F5] hover:text-[#223038]"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-                <a
-                  href={site.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-flex min-h-11 items-center justify-center rounded-full bg-[#223038] px-4 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#31444f] sm:hidden"
-                >
-                  Suggest a Guest
-                </a>
-              </nav>
-            </div>
-          </details>
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="floating-mobile-menu"
+          ref={panelRef}
+          className={[
+            "floating-glass-bar absolute left-0 right-0 top-[calc(100%+0.625rem)] rounded-2xl border border-[#223038]/10 p-3 shadow-[0_8px_30px_rgba(34,48,56,0.10)] md:hidden",
+            "transition-all duration-200 ease-out motion-reduce:transition-none",
+            mobileOpen && scrolled
+              ? "translate-y-0 opacity-100"
+              : "pointer-events-none -translate-y-2 opacity-0",
+          ].join(" ")}
+          aria-hidden={!mobileOpen || !scrolled}
+          inert={!mobileOpen || !scrolled ? true : undefined}
+        >
+          <nav aria-label="Mobile floating" className="flex flex-col">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className={mobileNavLinkClass(link.href)}
+                onClick={() => setMobileOpen(false)}
+              >
+                <span>{link.label}</span>
+                {activeSection === link.href.slice(1) && (
+                  <span className="ml-3 h-px w-5 bg-[#0B98FF]" aria-hidden="true" />
+                )}
+              </a>
+            ))}
+          </nav>
         </div>
       </div>
-    </header>
+    </>
   );
 }
