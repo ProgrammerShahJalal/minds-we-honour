@@ -49,7 +49,7 @@ export function Footer() {
             ))}
           </ul>
           <p className="mt-8 text-sm text-[#223038]/52">
-            &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
+            &copy; 2026 {site.name}. All rights reserved.
           </p>
         </div>
       </div>
