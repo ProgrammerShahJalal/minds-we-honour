@@ -126,13 +126,11 @@ export async function UpcomingConversation() {
                         className="upcoming-topic"
                         style={{
                           "--topic-accent":
-                            index % 4 === 0
+                            index % 3 === 0
                               ? "var(--accent-blue)"
-                              : index % 4 === 1
-                                ? "var(--accent-violet)"
-                                : index % 4 === 2
-                                  ? "var(--accent-amber)"
-                                  : "var(--accent-magenta)",
+                              : index % 3 === 1
+                                ? "var(--accent-light-blue)"
+                                : "var(--accent-violet)",
                         } as React.CSSProperties}
                       >
                         {topic}

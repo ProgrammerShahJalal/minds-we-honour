@@ -57,7 +57,7 @@ export function Footer() {
       <div className="signature-footer-main">
         <div className="footer-large-logo" data-reveal="text">
           <Image
-            src="/logo.svg"
+            src="/logo-light.svg"
             alt="Minds We Honour, conversations by Md Shah Jalal"
             width={900}
             height={240}

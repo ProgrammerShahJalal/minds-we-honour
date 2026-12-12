@@ -28,7 +28,7 @@ export async function Hero() {
           >
             <span className="block">Real conversations.</span>
             <span className="block">Real journeys.</span>
-            <span className="block text-[#0B98FF]">Real lessons.</span>
+            <span className="hero-headline-accent block">Real lessons.</span>
           </AnimatedHeading>
           <p
             className="mt-6 text-base leading-8 text-[#223038]/78 sm:text-lg"

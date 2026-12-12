@@ -75,9 +75,11 @@ export function ForFutureGuests() {
           href={site.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-10 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 py-3 text-sm font-medium text-[#050B1A]"
+          className="orbit-button future-orbit-button"
         >
-          Suggest a Guest
+          <span className="orbit-button-label future-orbit-label">
+            Suggest a Guest
+          </span>
         </a>
       </div>
     </section>
