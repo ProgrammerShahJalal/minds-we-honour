@@ -1,4 +1,5 @@
 import { AnimatedHeading } from "@/components/AnimatedHeading";
+import { CalendarDays } from "lucide-react";
 
 const steps = [
   {
@@ -40,22 +41,7 @@ const steps = [
 ];
 
 function CalendarIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect x="3.5" y="5.5" width="17" height="15" rx="3.5" />
-      <path d="M8 3.5v4M16 3.5v4M3.5 10.5h17" />
-      <path d="M8.5 14.5h2.5M13.5 14.5h2M8.5 17.5h2.5" />
-    </svg>
-  );
+  return <CalendarDays size={22} strokeWidth={1.7} aria-hidden="true" />;
 }
 
 function ListIcon() {

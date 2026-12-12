@@ -28,32 +28,74 @@ export function Header() {
     const sentinel = sentinelRef.current;
     if (!sentinel) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const isScrolled = !entry.isIntersecting;
-        setScrolled(isScrolled);
-        if (!isScrolled) {
-          setMobileOpen(false);
-        }
-      },
-      { rootMargin: "-80px 0px 0px 0px", threshold: 0 },
-    );
+    const updateScrolledState = () => {
+      const isScrolled = sentinel.getBoundingClientRect().top <= 0;
+      setScrolled(isScrolled);
+      if (!isScrolled) {
+        setMobileOpen(false);
+      }
+    };
 
-    observer.observe(sentinel);
-    return () => observer.disconnect();
+    updateScrolledState();
+    window.addEventListener("scroll", updateScrolledState, { passive: true });
+    window.addEventListener("resize", updateScrolledState);
+
+    return () => {
+      window.removeEventListener("scroll", updateScrolledState);
+      window.removeEventListener("resize", updateScrolledState);
+    };
   }, []);
 
   useEffect(() => {
-    const section = document.getElementById("future-guests");
-    if (!section) return;
+    const sections = ["about", "future-guests"]
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => Boolean(element));
 
-    const observer = new IntersectionObserver(
-      ([entry]) => setDarkHeader(entry.isIntersecting),
-      { rootMargin: "-80px 0px -80% 0px", threshold: 0 },
-    );
+    if (sections.length === 0) return;
 
-    observer.observe(section);
-    return () => observer.disconnect();
+    let observer: IntersectionObserver | null = null;
+    const intersectingSections = new Map<HTMLElement, boolean>();
+
+    const observeAtFloatingHeaderCenter = () => {
+      observer?.disconnect();
+
+      const bar = document.querySelector<HTMLElement>(".floating-glass-bar");
+      const centerY = bar
+        ? bar.getBoundingClientRect().top + bar.getBoundingClientRect().height / 2
+        : 40;
+      const topInset = Math.max(0, Math.round(centerY));
+      const bottomInset = Math.max(
+        0,
+        Math.round(window.innerHeight - centerY - 1),
+      );
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            intersectingSections.set(
+              entry.target as HTMLElement,
+              entry.isIntersecting,
+            );
+          });
+          setDarkHeader(
+            [...intersectingSections.values()].some(Boolean),
+          );
+        },
+        {
+          rootMargin: `-${topInset}px 0px -${bottomInset}px 0px`,
+          threshold: 0,
+        },
+      );
+
+      sections.forEach((section) => observer?.observe(section));
+    };
+
+    observeAtFloatingHeaderCenter();
+    window.addEventListener("resize", observeAtFloatingHeaderCenter);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", observeAtFloatingHeaderCenter);
+    };
   }, []);
 
   useEffect(() => {

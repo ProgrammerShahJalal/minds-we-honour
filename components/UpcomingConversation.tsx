@@ -4,49 +4,18 @@ import { UpcomingCountdown } from "@/components/UpcomingCountdown";
 import { UpcomingConversationGate } from "@/components/UpcomingConversationGate";
 import { getHeroSnapshot } from "@/lib/hero-server";
 import { getPublicImage } from "@/lib/images";
+import { CalendarDays, Clock3, Timer, Video } from "lucide-react";
 
-function InfoIcon({ name }: { name: "date" | "time" | "length" | "format" }) {
-  const paths = {
-    date: (
-      <>
-        <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
-        <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17" />
-      </>
-    ),
-    time: (
-      <>
-        <circle cx="12" cy="12" r="8.5" />
-        <path d="M12 7v5l3 2" />
-      </>
-    ),
-    length: (
-      <>
-        <circle cx="12" cy="12" r="8.5" />
-        <path d="M12 7v5l-3 2" />
-      </>
-    ),
-    format: (
-      <>
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="m10 9 5 3-5 3V9Z" />
-      </>
-    ),
-  };
+const infoIcons = {
+  date: CalendarDays,
+  time: Clock3,
+  length: Timer,
+  format: Video,
+};
 
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {paths[name]}
-    </svg>
-  );
+function InfoIcon({ name }: { name: keyof typeof infoIcons }) {
+  const Icon = infoIcons[name];
+  return <Icon size={20} strokeWidth={1.7} aria-hidden="true" />;
 }
 
 export async function UpcomingConversation() {
@@ -115,12 +84,12 @@ export async function UpcomingConversation() {
                 </p>
 
                 <dl className="upcoming-info-grid mt-6">
-                  <div className="upcoming-info-tile" style={{ "--tile-accent": "var(--accent-blue)" } as React.CSSProperties}>
+                  <div className="upcoming-info-tile">
                     <InfoIcon name="date" />
                     <dt>Date</dt>
                     <dd>{guest.date}</dd>
                   </div>
-                  <div className="upcoming-info-tile" style={{ "--tile-accent": "var(--accent-violet)" } as React.CSSProperties}>
+                  <div className="upcoming-info-tile">
                     <InfoIcon name="time" />
                     <dt>Time</dt>
                     <dd>
@@ -128,12 +97,12 @@ export async function UpcomingConversation() {
                       <span>{guest.dhakaTime} Dhaka</span>
                     </dd>
                   </div>
-                  <div className="upcoming-info-tile" style={{ "--tile-accent": "var(--accent-amber)" } as React.CSSProperties}>
+                  <div className="upcoming-info-tile">
                     <InfoIcon name="length" />
                     <dt>Length</dt>
                     <dd>{guest.duration}</dd>
                   </div>
-                  <div className="upcoming-info-tile" style={{ "--tile-accent": "var(--accent-magenta)" } as React.CSSProperties}>
+                  <div className="upcoming-info-tile">
                     <InfoIcon name="format" />
                     <dt>Format</dt>
                     <dd>{guest.format}</dd>

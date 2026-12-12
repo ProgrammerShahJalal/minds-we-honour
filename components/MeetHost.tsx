@@ -3,58 +3,19 @@ import { getPublicImage } from "@/lib/images";
 import { site } from "@/data/site";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { HostStats } from "@/components/HostStats";
+import { Gauge, Globe2 } from "lucide-react";
+import { FaLinkedinIn } from "react-icons/fa6";
 
 function LinkedInIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path
-        d="M6.94 8.5H3.5V20h3.44V8.5ZM5.22 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.5 13.57c0-3.4-1.82-4.98-4.24-4.98-1.96 0-2.84 1.08-3.33 1.84V8.5H9.5V20h3.44v-6.03c0-1.59.7-2.54 2.1-2.54 1.32 0 1.9.94 1.9 2.54V20h3.56v-6.43Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
+  return <FaLinkedinIn size={20} aria-hidden="true" />;
 }
 
 function GlobeIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M3.5 12h17" />
-      <path d="M12 3.5c2.2 2.3 3.4 5.3 3.4 8.5s-1.2 6.2-3.4 8.5c-2.2-2.3-3.4-5.3-3.4-8.5s1.2-6.2 3.4-8.5Z" />
-    </svg>
-  );
+  return <Globe2 size={20} strokeWidth={1.7} aria-hidden="true" />;
 }
 
 function GaugeIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M4.2 16.8a8.5 8.5 0 1 1 15.6 0" />
-      <path d="m12 14.2 3.6-3.6" />
-      <circle cx="12" cy="14.4" r="1.25" fill="currentColor" stroke="none" />
-    </svg>
-  );
+  return <Gauge size={20} strokeWidth={1.7} aria-hidden="true" />;
 }
 
 function ArrowIcon() {

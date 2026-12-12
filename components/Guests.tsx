@@ -2,23 +2,10 @@ import { GuestCard } from "@/components/GuestCard";
 import { guests } from "@/data/guests";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { site } from "@/data/site";
+import { Mic } from "lucide-react";
 
 function MicrophoneIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect x="9" y="3" width="6" height="11" rx="3" />
-      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" />
-    </svg>
-  );
+  return <Mic size={22} strokeWidth={1.6} aria-hidden="true" />;
 }
 
 export function Guests() {

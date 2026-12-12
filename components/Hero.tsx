@@ -30,11 +30,8 @@ export async function Hero() {
             <span className="block">Real journeys.</span>
             <span className="block text-[#0B98FF]">Real lessons.</span>
           </AnimatedHeading>
-        </div>
-
-        <div className="hero-actions max-w-2xl">
           <p
-            className="text-base leading-8 text-[#223038]/78 sm:text-lg"
+            className="mt-6 text-base leading-8 text-[#223038]/78 sm:text-lg"
             data-reveal="text"
             style={{ ["--reveal-delay" as string]: "760ms" }}
           >
@@ -43,7 +40,7 @@ export async function Hero() {
             challenges, and the lessons behind their journey.
           </p>
           <div
-            className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
+            className="hero-actions mt-8 flex flex-col gap-4 sm:flex-row sm:items-center"
             data-reveal="text"
             style={{ ["--reveal-delay" as string]: "860ms" }}
           >

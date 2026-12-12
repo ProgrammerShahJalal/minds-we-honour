@@ -1,5 +1,5 @@
 import { AnimatedHeading } from "@/components/AnimatedHeading";
-import { FutureGuestCards } from "@/components/FutureGuestCards";
+import { DarkGlowCards } from "@/components/DarkGlowCards";
 import { site } from "@/data/site";
 
 const notes = [
@@ -33,9 +33,9 @@ export function ForFutureGuests() {
   return (
     <section
       id="future-guests"
-      className="future-guests-section relative px-5 pt-36 pb-36 sm:px-6 sm:pt-40 sm:pb-40 lg:px-8"
+      className="dark-panel dark-panel--future relative px-5 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
     >
-      <div className="future-guests-content mx-auto max-w-7xl text-center">
+      <div className="dark-panel-content mx-auto max-w-7xl text-center">
         <p className="section-label" data-reveal="text">
           For future guests
         </p>
@@ -67,7 +67,7 @@ export function ForFutureGuests() {
           your comfort.
         </p>
 
-        <FutureGuestCards notes={notes} />
+        <DarkGlowCards cards={notes} palette="future" />
 
         <a
           data-reveal="text"

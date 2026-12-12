@@ -1,10 +1,16 @@
 import { site } from "@/data/site";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaYoutube,
+} from "react-icons/fa6";
 
-const socialItems: { label: string; href: string }[] = [
-  { label: "LinkedIn", href: site.socials.linkedin },
-  { label: "Facebook", href: site.socials.facebook },
-  { label: "Instagram", href: site.socials.instagram },
-  { label: "YouTube", href: site.socials.youtube },
+const socialItems = [
+  { label: "LinkedIn", href: site.socials.linkedin, Icon: FaLinkedinIn },
+  { label: "Facebook", href: site.socials.facebook, Icon: FaFacebookF },
+  { label: "Instagram", href: site.socials.instagram, Icon: FaInstagram },
+  { label: "YouTube", href: site.socials.youtube, Icon: FaYoutube },
 ];
 
 export function Footer() {
@@ -28,20 +34,21 @@ export function Footer() {
             Follow the Social Handles
           </p>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-3 lg:justify-end">
-            {socialItems.map((item) => (
-              <li key={item.label}>
-                {item.href ? (
+            {socialItems.map(({ label, href, Icon }) => (
+              <li key={label}>
+                {href ? (
                   <a
-                    href={item.href}
+                    href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-medium text-[#223038] transition-colors duration-200 hover:text-[#0B98FF]"
+                    className="footer-social-link"
                   >
-                    {item.label}
+                    <Icon size={20} aria-hidden="true" />
+                    <span>{label}</span>
                   </a>
                 ) : (
                   <span className="text-sm text-[#223038]/42">
-                    {item.label}{" "}
+                    {label}{" "}
                     <span className="text-[0.72rem]">(coming soon)</span>
                   </span>
                 )}

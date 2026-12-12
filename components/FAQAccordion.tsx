@@ -33,7 +33,19 @@ export function FAQAccordion() {
               <span className="faq-question-text">{question}</span>
               <span className="faq-toggle" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M12 5v14M5 12h14" />
+                  <path
+                    d="M5 12h14"
+                    stroke="#223038"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    className="faq-icon-vertical"
+                    d="M12 5v14"
+                    stroke="#223038"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </span>
             </button>

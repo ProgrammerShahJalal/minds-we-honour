@@ -1,42 +1,8 @@
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { MagneticLink } from "@/components/MagneticLink";
 import { site } from "@/data/site";
-
-function ContactIcon({ name }: { name: "email" | "whatsapp" }) {
-  return name === "email" ? (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m3.5 7 8.5 6 8.5-6" />
-    </svg>
-  ) : (
-    <svg
-      viewBox="0 0 24 24"
-      width="20"
-      height="20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M20 11.5a7.8 7.8 0 0 1-11.6 6.8L4 19l.8-4.1A7.8 7.8 0 1 1 20 11.5Z" />
-      <path d="M9 9.2c.4 1.8 1.7 3.2 3.5 3.8" />
-    </svg>
-  );
-}
+import { Mail } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
 
 function ArrowIcon() {
   return (
@@ -96,7 +62,7 @@ export function Contact() {
                 <div className="mt-4 grid gap-3">
                   <a href={site.mailto} className="host-link">
                     <span className="host-link-icon contact-email-icon">
-                      <ContactIcon name="email" />
+                      <Mail size={20} strokeWidth={1.7} aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="host-link-title">Email</span>
@@ -113,7 +79,7 @@ export function Contact() {
                     className="host-link"
                   >
                     <span className="host-link-icon contact-whatsapp-icon">
-                      <ContactIcon name="whatsapp" />
+                      <FaWhatsapp size={22} aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="host-link-title">WhatsApp</span>

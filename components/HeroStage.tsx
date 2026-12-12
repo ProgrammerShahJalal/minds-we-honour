@@ -6,6 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { Clock3, Mic } from "lucide-react";
 import { Photo } from "@/components/Photo";
 import type { Guest } from "@/data/guests";
 import {
@@ -93,62 +94,11 @@ function TiltCard({ className, children }: TiltCardProps) {
 }
 
 function ClockIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.5" />
-      <path
-        d="M12 7.5V12l3 2"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+  return <Clock3 size={20} strokeWidth={1.6} aria-hidden="true" />;
 }
 
 function MicIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect
-        x="9"
-        y="3"
-        width="6"
-        height="11"
-        rx="3"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M5.5 11.5a6.5 6.5 0 0 0 13 0"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M12 18v3"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M9 21h6"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
+  return <Mic size={22} strokeWidth={1.6} aria-hidden="true" />;
 }
 
 function PlayIcon() {
@@ -248,6 +198,30 @@ export function HeroStage({
         className="hero-stage"
         data-inview={inView ? "true" : "false"}
       >
+        <svg
+          className="hero-stage-swirl"
+          viewBox="0 0 720 520"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M68 416C125 274 198 88 372 76C510 67 638 141 647 241C656 341 546 406 444 371C370 345 358 261 422 221C468 192 528 210 548 248"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeOpacity="0.14"
+            strokeWidth="38"
+            strokeLinecap="round"
+          />
+          <path
+            d="M92 428C153 288 221 116 375 105C494 97 600 154 613 239C625 317 541 365 464 340C412 323 400 266 438 239C469 216 512 231 527 257"
+            fill="none"
+            stroke="#FFFFFF"
+            strokeOpacity="0.18"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
         <div className="hero-stage-top">
           <div className="hero-stage-chip">
             <span className="hero-stage-chip-label">
