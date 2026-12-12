@@ -30,6 +30,11 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/ProgrammerShahJalal/",
     website: "https://shah-jalal.netlify.app",
     siteready: "https://sitereadybd.vercel.app",
+    stats: [
+      { value: 4.5, suffix: "+", label: "Years building software" },
+      { value: 30, suffix: "+", label: "Projects delivered" },
+      { value: 10, suffix: "+", label: "Countries worldwide" },
+    ],
   },
   socials: {
     linkedin: "https://www.linkedin.com/in/ProgrammerShahJalal/",
