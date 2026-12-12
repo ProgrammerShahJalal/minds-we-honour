@@ -20,6 +20,7 @@ export function Header() {
   const sentinelRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     const sentinel = sentinelRef.current;
@@ -67,9 +68,21 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 768px)");
+    const handleDesktopChange = () => {
+      if (desktopQuery.matches) {
+        setMobileOpen(false);
+      }
+    };
+
+    desktopQuery.addEventListener("change", handleDesktopChange);
+    return () => desktopQuery.removeEventListener("change", handleDesktopChange);
+  }, []);
+
+  useEffect(() => {
     if (!mobileOpen) return;
 
-    const handlePointerDown = (event: MouseEvent) => {
+    const handlePointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
       if (
         panelRef.current?.contains(target) ||
@@ -83,16 +96,52 @@ export function Header() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMobileOpen(false);
-        menuButtonRef.current?.focus();
       }
     };
 
-    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      wasOpenRef.current = true;
+      const frame = window.requestAnimationFrame(() => {
+        panelRef.current
+          ?.querySelector<HTMLElement>("a, button")
+          ?.focus({ preventScroll: true });
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      menuButtonRef.current?.focus({ preventScroll: true });
+    }
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const panel = panelRef.current;
+    if (!panel) return;
+
+    const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+    const panelBottom = panel.getBoundingClientRect().bottom;
+    const panelNeedsScroll = panel.scrollHeight > panel.clientHeight;
+
+    if (panelBottom <= viewportHeight && !panelNeedsScroll) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
     };
   }, [mobileOpen]);
 
@@ -108,8 +157,10 @@ export function Header() {
   const mobileNavLinkClass = (href: string) => {
     const isActive = activeSection === href.slice(1);
     return [
-      "relative flex min-h-11 items-center rounded-lg px-3 py-3 text-sm font-medium transition-colors duration-200 hover:bg-white/60",
-      isActive ? "text-[#223038]" : "text-[#223038]/80",
+      "relative flex min-h-12 items-center whitespace-nowrap px-4 text-base font-medium transition-colors duration-200",
+      isActive
+        ? "text-[#223038]"
+        : "text-[#223038]/78 hover:bg-white/45 hover:text-[#223038]",
     ].join(" ");
   };
 
@@ -195,7 +246,7 @@ export function Header() {
 
       <div
         className={[
-          "fixed left-1/2 z-[60] w-[calc(100%-1.5rem)] max-w-fit -translate-x-1/2 px-0",
+          "fixed left-1/2 z-[60] w-[calc(100%-1.5rem)] -translate-x-1/2 px-0 md:max-w-fit",
           "transition-all duration-200 ease-out",
           "motion-reduce:transition-none",
           scrolled
@@ -206,7 +257,7 @@ export function Header() {
         aria-hidden={!scrolled}
         inert={!scrolled ? true : undefined}
       >
-        <div className="floating-glass-bar relative mx-auto flex h-14 items-center gap-2 rounded-2xl border border-[#223038]/10 px-2.5 shadow-[0_8px_30px_rgba(34,48,56,0.10)] sm:gap-5 sm:px-3">
+        <div className="floating-glass-bar relative mx-auto flex h-[52px] items-center gap-2 rounded-2xl border border-[#223038]/10 px-2.5 shadow-[0_8px_30px_rgba(34,48,56,0.10)] sm:gap-5 sm:px-3 md:h-14">
           <a
             href="#"
             aria-label="Minds We Honour"
@@ -244,7 +295,7 @@ export function Header() {
               href={site.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#223038] px-4 py-2 text-[0.8125rem] font-medium text-white transition-colors duration-200 hover:bg-[#31444f]"
+              className="hidden min-h-11 items-center justify-center rounded-full bg-[#223038] px-4 py-2 text-[0.8125rem] font-medium text-white transition-colors duration-200 hover:bg-[#31444f] md:inline-flex"
             >
               Suggest a Guest
             </a>
@@ -282,8 +333,8 @@ export function Header() {
           id="floating-mobile-menu"
           ref={panelRef}
           className={[
-            "floating-glass-bar absolute left-0 right-0 top-[calc(100%+0.625rem)] rounded-2xl border border-[#223038]/10 p-3 shadow-[0_8px_30px_rgba(34,48,56,0.10)] md:hidden",
-            "transition-all duration-200 ease-out motion-reduce:transition-none",
+            "floating-glass-bar absolute left-0 right-0 top-[calc(100%+0.625rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#223038]/10 p-2 shadow-[0_8px_30px_rgba(34,48,56,0.10)] md:hidden",
+            "transition-[opacity,transform] duration-[180ms] ease-out motion-reduce:transition-none",
             mobileOpen && scrolled
               ? "translate-y-0 opacity-100"
               : "pointer-events-none -translate-y-2 opacity-0",
@@ -291,21 +342,41 @@ export function Header() {
           aria-hidden={!mobileOpen || !scrolled}
           inert={!mobileOpen || !scrolled ? true : undefined}
         >
-          <nav aria-label="Mobile floating" className="flex flex-col">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={mobileNavLinkClass(link.href)}
-                onClick={() => setMobileOpen(false)}
-              >
-                <span>{link.label}</span>
-                {activeSection === link.href.slice(1) && (
-                  <span className="ml-3 h-px w-5 bg-[#0B98FF]" aria-hidden="true" />
-                )}
-              </a>
-            ))}
+          <nav
+            aria-label="Mobile floating"
+            className="flex flex-col divide-y divide-[#223038]/10"
+          >
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.slice(1);
+
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={mobileNavLinkClass(link.href)}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 top-1/2 h-5 w-[2px] -translate-y-1/2 rounded-full bg-[#0B98FF]"
+                    />
+                  )}
+                  <span>{link.label}</span>
+                </a>
+              );
+            })}
           </nav>
+          <div className="px-1 pb-1 pt-3">
+            <a
+              href={site.mailto}
+              className="orbit-button"
+              onClick={() => setMobileOpen(false)}
+            >
+              <span className="orbit-button-label">Suggest a Guest</span>
+            </a>
+          </div>
         </div>
       </div>
     </>

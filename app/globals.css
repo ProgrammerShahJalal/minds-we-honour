@@ -94,6 +94,58 @@
     }
   }
 
+  .orbit-button {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 1px;
+    background: rgba(34, 48, 56, 0.16);
+  }
+
+  .orbit-button::before {
+    content: "";
+    position: absolute;
+    inset: -160%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 248deg,
+      rgba(11, 152, 255, 0.18) 268deg,
+      #0b98ff 312deg,
+      #77baff 328deg,
+      transparent 360deg
+    );
+    animation: orbit-spin 6s linear infinite;
+    pointer-events: none;
+  }
+
+  .orbit-button-label {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: #223038;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+  }
+
+  .orbit-button:hover .orbit-button-label,
+  .orbit-button:focus-visible .orbit-button-label {
+    background: #31444f;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbit-button::before {
+      animation: none;
+    }
+  }
+
   .section-label {
     display: inline-flex;
     align-items: center;
@@ -241,11 +293,197 @@
   html:not([data-js="true"]) .draw-underline path {
     stroke-dashoffset: 0;
   }
+
+  /* How it works cards */
+  .hiw-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 340px;
+    border-radius: 24px;
+    padding: 28px;
+    color: #ffffff;
+    background-image: linear-gradient(
+      180deg,
+      var(--hiw-top, #7b4de8) 0%,
+      var(--hiw-bottom, #1d0b52) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 1px 2px rgba(10, 20, 30, 0.16);
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Dark base + top-left vignette keep the chip, title and copy legible. */
+  .hiw-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        64% 52% at 8% 0%,
+        rgba(4, 10, 26, 0.78) 0%,
+        rgba(4, 10, 26, 0.66) 55%,
+        rgba(4, 10, 26, 0) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(4, 10, 26, 0.1) 0%,
+        rgba(4, 10, 26, 0.03) 30%,
+        rgba(4, 10, 26, 0) 46%,
+        rgba(4, 10, 26, 0.12) 64%,
+        rgba(4, 10, 26, 0.26) 82%,
+        rgba(4, 10, 26, 0.42) 100%
+      );
+  }
+
+  .hiw-card:hover,
+  .hiw-card:focus-within {
+    transform: translateY(-6px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 22px 48px -18px var(--hiw-glow, rgba(123, 77, 232, 0.55)),
+      0 10px 24px -18px rgba(5, 12, 24, 0.5);
+  }
+
+  .hiw-visual {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 56%;
+    z-index: 0;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      #000 0%,
+      #000 56%,
+      rgba(0, 0, 0, 0.3) 78%,
+      transparent 92%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      #000 0%,
+      #000 56%,
+      rgba(0, 0, 0, 0.3) 78%,
+      transparent 92%
+    );
+  }
+
+  .hiw-visual svg {
+    position: absolute;
+    top: -6%;
+    left: -6%;
+    width: 112%;
+    height: 118%;
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .hiw-card:hover .hiw-visual svg,
+  .hiw-card:focus-within .hiw-visual svg {
+    transform: translate3d(0, -8px, 0);
+  }
+
+  .hiw-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  .hiw-content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .hiw-chip {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.14);
+    padding: 6px 11px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    color: #ffffff;
+  }
+
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .hiw-chip {
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
+      backdrop-filter: blur(10px) saturate(140%);
+    }
+  }
+
+  .hiw-icon {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    color: var(--hiw-accent, #ffd93d);
+  }
+
+  .hiw-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .hiw-copy {
+    margin-top: auto;
+    padding-top: 24px;
+  }
+
+  .hiw-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: -0.04em;
+    color: #ffffff;
+    text-wrap: balance;
+  }
+
+  .hiw-text {
+    margin-top: 10px;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.85);
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hiw-card:hover,
+    .hiw-card:focus-within,
+    .hiw-card:hover .hiw-visual svg,
+    .hiw-card:focus-within .hiw-visual svg {
+      transform: none;
+    }
+  }
 }
 
 @keyframes underline-draw {
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
