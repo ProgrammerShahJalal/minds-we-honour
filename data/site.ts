@@ -26,7 +26,7 @@ export const site = {
     bio: "I help growing businesses win customers and run smoother with websites, web apps, and custom software. Through Minds We Honour, I want to learn from people building meaningful work and share their stories with others.",
     headline:
       "Software Engineer | Helping growing businesses win customers and run smoother with websites, web apps and custom software | 30+ projects, 10+ countries",
-    photoSlug: "md-shah-jalal",
+    photoSlug: "md-shah-jalal-v2",
     linkedin: "https://www.linkedin.com/in/ProgrammerShahJalal/",
     website: "https://shah-jalal.netlify.app",
     siteready: "https://sitereadybd.vercel.app",
