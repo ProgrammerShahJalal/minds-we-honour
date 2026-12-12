@@ -42,9 +42,9 @@ export function EmberCanvas() {
     const createEmber = (): Ember => ({
       x: Math.random() * width,
       y: height * (0.6 + Math.random() * 0.4),
-      radius: 1 + Math.random(),
+      radius: 1.2 + Math.random() * 1.6,
       speed: 12 + Math.random() * 16,
-      opacity: 0.2 + Math.random() * 0.5,
+      opacity: 0.35 + Math.random() * 0.5,
       sway: 3 + Math.random() * 8,
       phase: Math.random() * Math.PI * 2,
       frequency: 0.8 + Math.random() * 1.2,
@@ -107,7 +107,7 @@ export function EmberCanvas() {
           context.globalAlpha = ember.opacity * fadeAtTop;
           context.fillStyle = ember.color;
           context.shadowColor = ember.color;
-          context.shadowBlur = ember.radius * 3;
+          context.shadowBlur = ember.radius * 6;
           context.beginPath();
           context.arc(ember.x, ember.y, ember.radius, 0, Math.PI * 2);
           context.fill();

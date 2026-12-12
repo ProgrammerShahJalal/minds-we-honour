@@ -36,12 +36,12 @@ export function Contact() {
                 </p>
                 <AnimatedHeading
                   as="h2"
-                  className="mt-7 max-w-2xl text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl"
+                  className="mt-7 max-w-2xl text-3xl leading-[1.05] text-white sm:text-4xl lg:text-5xl"
                 >
                   Know someone with a story worth sharing?
                 </AnimatedHeading>
                 <p
-                  className="mt-8 max-w-xl text-base leading-8 text-[#223038]/78"
+                  className="mt-8 max-w-xl text-base leading-8 text-white/85"
                   data-reveal="text"
                   style={{ ["--reveal-delay" as string]: "120ms" }}
                 >
@@ -56,7 +56,7 @@ export function Contact() {
                 data-reveal="text"
                 style={{ ["--reveal-delay" as string]: "160ms" }}
               >
-                <p className="text-[0.72rem] font-medium uppercase tracking-[0.16em] text-[#223038]/62">
+                <p className="text-[0.72rem] font-medium uppercase tracking-[0.16em] text-white/80">
                   Get in touch
                 </p>
                 <div className="mt-4 grid gap-3">
@@ -102,7 +102,7 @@ export function Contact() {
                     </span>
                   </MagneticLink>
                 </div>
-                <p className="mt-5 max-w-sm text-sm leading-7 text-[#223038]/70">
+                <p className="mt-5 max-w-sm text-sm leading-7 text-white/80">
                   A few lines is enough. I will take it from there.
                 </p>
               </div>

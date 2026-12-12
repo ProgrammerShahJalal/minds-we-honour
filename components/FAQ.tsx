@@ -18,7 +18,7 @@ export function FAQ() {
   return (
     <section
       id="faq"
-      className="bg-white px-5 py-18 sm:px-6 sm:py-24 lg:px-8"
+      className="faq-section px-5 py-18 sm:px-6 sm:py-24 lg:px-8"
     >
       <script
         type="application/ld+json"

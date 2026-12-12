@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { site } from "@/data/site";
 import {
   FaFacebookF,
@@ -27,6 +30,28 @@ const footerLinks = [
 ];
 
 export function Footer() {
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => {
+      setShowBackToTop(window.scrollY > 600);
+    };
+
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    return () => window.removeEventListener("scroll", updateVisibility);
+  }, []);
+
+  const scrollToTop = () => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
+  };
+
   return (
     <footer className="signature-footer">
       <div className="signature-footer-main">
@@ -91,14 +116,16 @@ export function Footer() {
         </p>
       </div>
 
-      <a
-        className="footer-back-to-top"
-        href="#top"
+      <button
+        type="button"
+        className={`footer-back-to-top${showBackToTop ? " is-visible" : ""}`}
+        onClick={scrollToTop}
         aria-label="Back to top"
         title="Back to top"
+        tabIndex={showBackToTop ? 0 : -1}
       >
         <ArrowUp size={20} aria-hidden="true" />
-      </a>
+      </button>
     </footer>
   );
 }

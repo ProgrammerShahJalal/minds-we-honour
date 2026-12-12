@@ -329,7 +329,7 @@
     padding: 6px 6px 14px;
     box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
     outline: none;
-    transition: transform 300ms ease;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .dark-glow-frame--future {
@@ -372,9 +372,9 @@
       0 18px 40px rgba(0, 0, 0, 0.55),
       0 0 24px rgba(255, 107, 44, 0.15);
     transition:
-      transform 300ms ease,
-      background 300ms ease,
-      box-shadow 300ms ease;
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      background 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 700ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .dark-glow-frame--series .dark-glow-text {
@@ -408,7 +408,7 @@
     background: var(--frame-glow);
     content: "";
     opacity: 0;
-    transition: opacity 300ms ease;
+    transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .dark-glow-card {
@@ -464,7 +464,7 @@
     );
     opacity: 0;
     pointer-events: none;
-    transition: opacity 300ms ease;
+    transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .dark-glow-frame:hover,
@@ -487,6 +487,10 @@
   .dark-glow-frame:focus-visible {
     outline: 2px solid var(--focus-color);
     outline-offset: 4px;
+  }
+
+  .faq-section {
+    background: linear-gradient(180deg, #f2f8ff 0%, #eef3ff 55%, #f6f3ff 100%);
   }
 
   .faq-heading-gradient {
@@ -513,7 +517,7 @@
   }
 
   .faq-row.is-open {
-    background: #f3efff;
+    background: #e8f4ff;
   }
 
   .faq-question {
@@ -571,9 +575,9 @@
   }
 
   .faq-row.is-open .faq-toggle {
-    border-color: #ffd93d;
-    background: #ffd93d;
-    color: #223038;
+    border-color: transparent;
+    background: linear-gradient(135deg, #0b98ff, #77baff);
+    color: #ffffff;
   }
 
   .faq-row.is-open .faq-icon-vertical {
@@ -751,7 +755,7 @@
     border-radius: 27px;
     background: linear-gradient(145deg, #0b98ff, #7b4de8, #77baff);
     padding: 1.5px;
-    transition: transform 300ms ease;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .guest-card-frame:hover,
@@ -1125,10 +1129,38 @@
     filter: blur(40px);
   }
 
+  /* Suggest a guest: royal blue silk wave, matching How It Works Step 02 */
   .contact-card {
+    position: relative;
+    overflow: hidden;
     border-radius: 32.5px;
-    background: #ffffff;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(4, 18, 54, 0.68),
+        rgba(6, 24, 64, 0.52) 55%,
+        rgba(4, 18, 54, 0.58)
+      ),
+      url("/images/suggest-wave-blue.jpg") center 18% / cover no-repeat,
+      #041236;
+    color: #ffffff;
     padding: 1.5rem;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .contact-card .section-label {
+    color: #d6efff;
+  }
+
+  .contact-card .section-label::before {
+    background: #77baff;
+  }
+
+  .contact-actions .host-link {
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 16px 36px -20px rgba(0, 0, 0, 0.55);
   }
 
   .contact-actions {
@@ -1506,17 +1538,36 @@
     border-radius: 24px;
     padding: 28px;
     color: #ffffff;
-    background-image: linear-gradient(
-      180deg,
-      var(--hiw-top, #7b4de8) 0%,
-      var(--hiw-bottom, #1d0b52) 100%
-    );
+    background-color: var(--hiw-bottom, #1d0b52);
+    /* Smooth premium finish, like the banner glow behind the photo:
+       one large luminous bloom upper right, a fainter wash upper left,
+       then a silky multi-stop falloff into the dark base. */
+    background-image:
+      radial-gradient(
+        125% 72% at 84% -12%,
+        rgba(var(--hiw-bloom, 217, 200, 255), 0.5) 0%,
+        rgba(var(--hiw-bloom, 217, 200, 255), 0.22) 38%,
+        rgba(var(--hiw-bloom, 217, 200, 255), 0) 68%
+      ),
+      radial-gradient(
+        95% 62% at 12% -6%,
+        rgba(var(--hiw-bloom, 217, 200, 255), 0.16) 0%,
+        rgba(var(--hiw-bloom, 217, 200, 255), 0) 62%
+      ),
+      linear-gradient(
+        168deg,
+        var(--hiw-top, #7b4de8) 0%,
+        var(--hiw-mid, #5b3bc4) 38%,
+        var(--hiw-bottom, #1d0b52) 76%,
+        var(--hiw-bottom, #1d0b52) 100%
+      );
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
       0 1px 2px rgba(10, 20, 30, 0.16);
     transition:
-      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 700ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   /* Dark base + top-left vignette keep the chip, title and copy legible. */
@@ -1544,49 +1595,52 @@
       );
   }
 
+  /* Bottom scrim behind the copy. */
+  .hiw-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 38%,
+      rgba(0, 0, 0, 0.18) 62%,
+      rgba(0, 0, 0, 0.48) 100%
+    );
+  }
+
   .hiw-card:hover,
   .hiw-card:focus-within {
     transform: translateY(-6px);
     box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.14),
       inset 0 1px 0 rgba(255, 255, 255, 0.2),
       0 22px 48px -18px var(--hiw-glow, rgba(123, 77, 232, 0.55)),
       0 10px 24px -18px rgba(5, 12, 24, 0.5);
   }
 
+  /* Silk wave image fills the card, crest kept in the upper area. */
   .hiw-visual {
     position: absolute;
-    inset: 0 0 auto 0;
-    height: 56%;
+    inset: 0;
     z-index: 0;
     pointer-events: none;
-    -webkit-mask-image: linear-gradient(
-      180deg,
-      #000 0%,
-      #000 56%,
-      rgba(0, 0, 0, 0.3) 78%,
-      transparent 92%
-    );
-    mask-image: linear-gradient(
-      180deg,
-      #000 0%,
-      #000 56%,
-      rgba(0, 0, 0, 0.3) 78%,
-      transparent 92%
-    );
   }
 
-  .hiw-visual svg {
+  .hiw-visual img {
     position: absolute;
-    top: -6%;
-    left: -6%;
-    width: 112%;
-    height: 118%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
     transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
   }
 
-  .hiw-card:hover .hiw-visual svg,
-  .hiw-card:focus-within .hiw-visual svg {
+  .hiw-card:hover .hiw-visual img,
+  .hiw-card:focus-within .hiw-visual img {
     transform: translate3d(0, -8px, 0);
   }
 
@@ -1630,6 +1684,16 @@
     }
   }
 
+  /* Plain translucent chip on smaller and touch devices, keeping the
+     glass look without backdrop blur on low-end hardware. */
+  @media (max-width: 767px), (hover: none) and (pointer: coarse) {
+    .hiw-chip {
+      background: rgba(10, 20, 35, 0.28);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
   .hiw-icon {
     display: inline-flex;
     align-self: flex-start;
@@ -1669,8 +1733,8 @@
   @media (prefers-reduced-motion: reduce) {
     .hiw-card:hover,
     .hiw-card:focus-within,
-    .hiw-card:hover .hiw-visual svg,
-    .hiw-card:focus-within .hiw-visual svg {
+    .hiw-card:hover .hiw-visual img,
+    .hiw-card:focus-within .hiw-visual img {
       transform: none;
     }
   }
@@ -1751,8 +1815,8 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.16),
       0 1px 2px rgba(10, 20, 30, 0.16);
     transition:
-      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 700ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .host-stat-card::before {

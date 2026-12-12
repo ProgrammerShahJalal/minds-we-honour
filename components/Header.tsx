@@ -48,7 +48,7 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    const sections = ["about", "future-guests"]
+    const sections = ["about", "future-guests", "contact"]
       .map((id) => document.getElementById(id))
       .filter((element): element is HTMLElement => Boolean(element));
 
