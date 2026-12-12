@@ -2,13 +2,13 @@ import { GuestCard } from "@/components/GuestCard";
 import { guests } from "@/data/guests";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { site } from "@/data/site";
-import { Mic } from "lucide-react";
-
-function MicrophoneIcon() {
-  return <Mic size={22} strokeWidth={1.6} aria-hidden="true" />;
-}
+import { CrownIcon } from "@/components/CrownIcon";
+import { MagneticLink } from "@/components/MagneticLink";
 
 export function Guests() {
+  const showSeat = guests.length < 3;
+  const totalCards = guests.length + Number(showSeat);
+
   return (
     <section
       id="guests"
@@ -32,35 +32,39 @@ export function Guests() {
           </p>
         </div>
 
-        <div className="mt-12 grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div
+          className={`guest-grid mt-12${totalCards > 2 ? " guest-grid--wide" : ""}`}
+        >
           {guests.map((guest, index) => (
             <div key={guest.slug} data-reveal="card" style={{ ["--reveal-delay" as string]: `${index * 80}ms` }}>
               <GuestCard guest={guest} />
             </div>
           ))}
-          {guests.length < 3 && (
+          {showSeat && (
             <article
               className="open-seat-card"
               data-reveal="card"
               style={{ ["--reveal-delay" as string]: `${guests.length * 80}ms` }}
             >
-              <span className="open-seat-icon">
-                <MicrophoneIcon />
-              </span>
-              <h3 className="mt-5 text-2xl leading-tight text-[#223038]">
-                Your seat
-              </h3>
-              <p className="mt-3 max-w-xs text-sm leading-7 text-[#223038]/76">
+              <div className="open-seat-content">
+                <span className="open-seat-emblem">
+                <span className="open-seat-crown">
+                  <CrownIcon size={72} />
+                </span>
+                </span>
+                <h3 className="open-seat-title">Your seat</h3>
+                <p className="open-seat-description">
                 Know someone with a story worth hearing?
-              </p>
-              <a
+                </p>
+                <MagneticLink
                 href={site.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full border border-[#223038]/20 px-5 py-2.5 text-sm font-medium text-[#223038]"
-              >
+                className="open-seat-suggest"
+                >
                 Suggest a Guest
-              </a>
+                </MagneticLink>
+              </div>
             </article>
           )}
         </div>

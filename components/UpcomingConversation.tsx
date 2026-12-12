@@ -2,6 +2,7 @@ import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { Photo } from "@/components/Photo";
 import { UpcomingCountdown } from "@/components/UpcomingCountdown";
 import { UpcomingConversationGate } from "@/components/UpcomingConversationGate";
+import { CrownIcon } from "@/components/CrownIcon";
 import { getHeroSnapshot } from "@/lib/hero-server";
 import { getPublicImage } from "@/lib/images";
 import { CalendarDays, Clock3, Timer, Video } from "lucide-react";
@@ -62,7 +63,12 @@ export async function UpcomingConversation() {
                     sizes="(min-width: 1024px) 34vw, 90vw"
                     className="aspect-[4/5] w-full"
                   />
-                  <span className="upcoming-photo-chip">Upcoming</span>
+                  <span className="upcoming-chip-group">
+                    <span className="upcoming-photo-chip">Upcoming</span>
+                    <span className="upcoming-crown-badge">
+                      <CrownIcon size={28} />
+                    </span>
+                  </span>
                 </div>
               </div>
 

@@ -5,61 +5,100 @@ import {
   FaLinkedinIn,
   FaYoutube,
 } from "react-icons/fa6";
+import type { IconType } from "react-icons";
+import { ArrowUp } from "lucide-react";
+import { CurrentYear } from "@/components/CurrentYear";
+import Image from "next/image";
 
-const socialItems = [
+const socialItems: { label: string; href: string | null | undefined; Icon: IconType }[] = [
   { label: "LinkedIn", href: site.socials.linkedin, Icon: FaLinkedinIn },
   { label: "Facebook", href: site.socials.facebook, Icon: FaFacebookF },
   { label: "Instagram", href: site.socials.instagram, Icon: FaInstagram },
   { label: "YouTube", href: site.socials.youtube, Icon: FaYoutube },
 ];
 
+const footerLinks = [
+  { label: "About", href: "#about" },
+  { label: "Format", href: "#format" },
+  { label: "Guests", href: "#guests" },
+  { label: "Host", href: "#host" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "#contact" },
+];
+
 export function Footer() {
   return (
-    <footer className="border-t border-[#223038]/10 px-5 py-10 sm:px-6 lg:px-8">
-      <div className="mx-auto flex max-w-7xl flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p className="text-2xl font-semibold tracking-[-0.04em] text-[#223038]">
-            {site.name}
-          </p>
-          <p className="mt-2 text-sm font-medium text-[#223038]/68">
-            {site.tagline}
-          </p>
-          <p className="mt-5 text-base text-[#223038]/72">
-            {site.headline}
-          </p>
+    <footer className="signature-footer">
+      <div className="signature-footer-main">
+        <div className="footer-large-logo" data-reveal="text">
+          <Image
+            src="/logo.svg"
+            alt="Minds We Honour, conversations by Md Shah Jalal"
+            width={900}
+            height={240}
+            sizes="(min-width: 1024px) 896px, 100vw"
+            className="h-auto w-full"
+          />
         </div>
 
-        <div className="lg:text-right">
-          <p className="text-[0.72rem] font-medium uppercase tracking-[0.16em] text-[#223038]/50">
-            Follow the Social Handles
-          </p>
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-3 lg:justify-end">
-            {socialItems.map(({ label, href, Icon }) => (
-              <li key={label}>
-                {href ? (
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="footer-social-link"
-                  >
-                    <Icon size={20} aria-hidden="true" />
-                    <span>{label}</span>
-                  </a>
-                ) : (
-                  <span className="text-sm text-[#223038]/42">
-                    {label}{" "}
-                    <span className="text-[0.72rem]">(coming soon)</span>
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-sm text-[#223038]/52">
-            &copy; 2026 {site.name}. All rights reserved.
-          </p>
-        </div>
+        <p className="footer-byline">Conversations by Md Shah Jalal</p>
+        <p className="footer-tagline">{site.headline}</p>
+
+        <nav className="footer-nav" aria-label="Footer navigation">
+          {footerLinks.map(({ label, href }) => (
+            <a key={label} href={href}>
+              {label}
+            </a>
+          ))}
+        </nav>
+
+        <ul className="footer-social-list" aria-label="Social links">
+          {socialItems.map(({ label, href, Icon }) => (
+            <li key={label}>
+              {href ? (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-social-button"
+                  aria-label={label}
+                  title={label}
+                >
+                  <Icon size={20} aria-hidden="true" />
+                </a>
+              ) : (
+                <span
+                  className="footer-social-button is-coming-soon"
+                  aria-label={`${label}, coming soon`}
+                  aria-disabled="true"
+                  title="Coming soon"
+                >
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
+
+      <div className="signature-footer-bottom">
+        <p>&copy; <CurrentYear /> {site.name}</p>
+        <p>
+          Built by{" "}
+          <a href="https://shah-jalal.netlify.app" target="_blank" rel="noopener noreferrer">
+            Md Shah Jalal
+          </a>
+        </p>
+      </div>
+
+      <a
+        className="footer-back-to-top"
+        href="#top"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <ArrowUp size={20} aria-hidden="true" />
+      </a>
     </footer>
   );
 }

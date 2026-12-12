@@ -65,7 +65,7 @@ export default function RootLayout({
       className={`${poppins.variable} h-full scroll-smooth`}
       suppressHydrationWarning
     >
-      <body className="min-h-full bg-[#F5F5F5] font-sans text-[#223038] antialiased">
+      <body id="top" className="min-h-full bg-[#F5F5F5] font-sans text-[#223038] antialiased">
         <script
           dangerouslySetInnerHTML={{
             __html:
