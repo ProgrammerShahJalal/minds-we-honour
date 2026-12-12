@@ -1,11 +1,56 @@
-import { Photo } from "@/components/Photo";
-import { getPublicImage } from "@/lib/images";
-import { getHeroSnapshot } from "@/lib/hero-server";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
+import { Photo } from "@/components/Photo";
+import { UpcomingCountdown } from "@/components/UpcomingCountdown";
 import { UpcomingConversationGate } from "@/components/UpcomingConversationGate";
+import { getHeroSnapshot } from "@/lib/hero-server";
+import { getPublicImage } from "@/lib/images";
+
+function InfoIcon({ name }: { name: "date" | "time" | "length" | "format" }) {
+  const paths = {
+    date: (
+      <>
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+        <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17" />
+      </>
+    ),
+    time: (
+      <>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7v5l3 2" />
+      </>
+    ),
+    length: (
+      <>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7v5l-3 2" />
+      </>
+    ),
+    format: (
+      <>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m10 9 5 3-5 3V9Z" />
+      </>
+    ),
+  };
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {paths[name]}
+    </svg>
+  );
+}
 
 export async function UpcomingConversation() {
-  const { state } = await getHeroSnapshot();
+  const { state, now } = await getHeroSnapshot();
   const guest = state.kind === "upcoming" ? state.guest : undefined;
 
   if (!guest) return null;
@@ -15,93 +60,115 @@ export async function UpcomingConversation() {
   return (
     <UpcomingConversationGate guest={guest}>
       <section className="px-5 py-18 sm:px-6 sm:py-24 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="section-label" data-reveal="text">Upcoming conversation</p>
-            <AnimatedHeading
-              as="h2"
-              className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl"
-            >
-              The next conversation.
-            </AnimatedHeading>
-          </div>
-          <p className="max-w-md text-sm leading-7 text-[#223038]/68" data-reveal="text" style={{ ["--reveal-delay" as string]: "120ms" }}>
-            One guest at a time, with space for a real story and a thoughtful
-            exchange.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-8 rounded-[2rem] border border-[#223038]/8 bg-white p-6 sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10 lg:p-10" data-reveal="card">
-          <div data-reveal="photo">
-            <Photo
-              src={photo}
-              name={guest.name}
-              sizes="(min-width: 1024px) 34vw, 90vw"
-              className="aspect-[4/5] w-full rounded-[1.5rem]"
-            />
-          </div>
-
-          <div className="flex flex-col justify-center">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex rounded-full bg-[#EBE6EF] px-3 py-1.5 text-[0.72rem] font-medium uppercase tracking-[0.12em] text-[#223038]">
-                {guest.status}
-              </span>
-              <span className="text-sm text-[#223038]/60">{guest.format}</span>
-            </div>
-
-            <p className="mt-6 text-[0.78rem] font-medium uppercase tracking-[0.14em] text-[#223038]/52">
-              {guest.date}
-            </p>
-            <h3 className="mt-3 text-3xl leading-[1.02] text-[#223038] sm:text-4xl">
-              {guest.name}
-            </h3>
-            <p className="mt-3 text-base text-[#223038]/72">
-              {guest.role}, {guest.company}
-            </p>
-            <p className="mt-1 text-base text-[#223038]/62">{guest.location}</p>
-
-            <p className="mt-7 max-w-2xl text-base leading-8 text-[#223038]/78">
-              {guest.intro}
-            </p>
-
-            <dl className="mt-8 grid gap-5 border-y border-[#223038]/10 py-6 sm:grid-cols-2">
-              <div>
-                <dt className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[#223038]/50">
-                  Time
-                </dt>
-                <dd className="mt-2 text-sm leading-7 text-[#223038]">
-                  {guest.time}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[#223038]/50">
-                  Duration
-                </dt>
-                <dd className="mt-2 text-sm leading-7 text-[#223038]">
-                  {guest.duration}
-                </dd>
-              </div>
-            </dl>
-
-            <div className="mt-7">
-              <p className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[#223038]/50">
-                Topics we plan to explore
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="section-label" data-reveal="text">
+                Upcoming conversation
               </p>
-              <ul className="mt-4 flex flex-wrap gap-2.5">
-                {guest.topics.map((topic) => (
-                  <li
-                    key={topic}
-                    className="rounded-full border border-[#223038]/10 bg-[#F5F5F5] px-3.5 py-2 text-sm leading-5 text-[#223038]/78"
-                  >
-                    {topic}
-                  </li>
-                ))}
-              </ul>
+              <AnimatedHeading
+                as="h2"
+                className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl"
+              >
+                The next conversation.
+              </AnimatedHeading>
+            </div>
+            <p
+              className="max-w-md text-sm leading-7 text-[#223038]/68"
+              data-reveal="text"
+              style={{ ["--reveal-delay" as string]: "120ms" }}
+            >
+              One guest at a time, with space for a real story and a thoughtful
+              exchange.
+            </p>
+          </div>
+
+          <div className="upcoming-frame mt-12" data-reveal="card">
+            <div className="upcoming-inner">
+              <div className="upcoming-photo-frame" data-reveal="photo">
+                <div className="upcoming-photo-inner">
+                  <Photo
+                    src={photo}
+                    name={guest.name}
+                    sizes="(min-width: 1024px) 34vw, 90vw"
+                    className="aspect-[4/5] w-full"
+                  />
+                  <span className="upcoming-photo-chip">Upcoming</span>
+                </div>
+              </div>
+
+              <div className="upcoming-copy">
+                <span className="upcoming-countdown">
+                  <UpcomingCountdown guest={guest} initialNow={now} />
+                </span>
+                <h3 className="mt-4 text-3xl leading-[1.02] text-[#223038] sm:text-4xl">
+                  {guest.name}
+                </h3>
+                <p className="mt-3 text-base text-[#223038]/78">
+                  {guest.role}, {guest.company}
+                </p>
+                <p className="mt-1 text-sm text-[#223038]/70">
+                  {guest.location}
+                </p>
+                <p className="mt-5 max-w-2xl text-sm leading-7 text-[#223038]/78 sm:text-base">
+                  {guest.intro}
+                </p>
+
+                <dl className="upcoming-info-grid mt-6">
+                  <div className="upcoming-info-tile" style={{ "--tile-accent": "var(--accent-blue)" } as React.CSSProperties}>
+                    <InfoIcon name="date" />
+                    <dt>Date</dt>
+                    <dd>{guest.date}</dd>
+                  </div>
+                  <div className="upcoming-info-tile" style={{ "--tile-accent": "var(--accent-violet)" } as React.CSSProperties}>
+                    <InfoIcon name="time" />
+                    <dt>Time</dt>
+                    <dd>
+                      <span>{guest.localTime} Kelowna</span>
+                      <span>{guest.dhakaTime} Dhaka</span>
+                    </dd>
+                  </div>
+                  <div className="upcoming-info-tile" style={{ "--tile-accent": "var(--accent-amber)" } as React.CSSProperties}>
+                    <InfoIcon name="length" />
+                    <dt>Length</dt>
+                    <dd>{guest.duration}</dd>
+                  </div>
+                  <div className="upcoming-info-tile" style={{ "--tile-accent": "var(--accent-magenta)" } as React.CSSProperties}>
+                    <InfoIcon name="format" />
+                    <dt>Format</dt>
+                    <dd>{guest.format}</dd>
+                  </div>
+                </dl>
+
+                <div className="mt-6">
+                  <p className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[#223038]/60">
+                    Topics we plan to explore
+                  </p>
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {guest.topics.map((topic, index) => (
+                      <li
+                        key={topic}
+                        className="upcoming-topic"
+                        style={{
+                          "--topic-accent":
+                            index % 4 === 0
+                              ? "var(--accent-blue)"
+                              : index % 4 === 1
+                                ? "var(--accent-violet)"
+                                : index % 4 === 2
+                                  ? "var(--accent-amber)"
+                                  : "var(--accent-magenta)",
+                        } as React.CSSProperties}
+                      >
+                        {topic}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
       </section>
     </UpcomingConversationGate>
   );

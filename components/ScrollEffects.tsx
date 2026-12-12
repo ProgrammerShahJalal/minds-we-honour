@@ -43,9 +43,9 @@ export function ScrollEffects() {
     const revealElements = Array.from(
       document.querySelectorAll<HTMLElement>("[data-reveal]"),
     );
+    const revealAnimations: Animation[] = [];
 
     if (reduceMotion.matches) {
-      revealElements.forEach((element) => element.classList.add("is-visible"));
       return () => {
         document.removeEventListener("click", onAnchorClick);
         delete root.dataset.js;
@@ -69,7 +69,27 @@ export function ScrollEffects() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            const element = entry.target as HTMLElement;
+            const startTransform =
+              element.dataset.reveal === "photo"
+                ? "scale(1.04)"
+                : "translateY(18px)";
+            const delay = Number.parseFloat(
+              getComputedStyle(element).getPropertyValue("--reveal-delay"),
+            );
+            const animation = element.animate(
+              [
+                { opacity: 0, transform: startTransform },
+                { opacity: 1, transform: "translateY(0) scale(1)" },
+              ],
+              {
+                duration: 700,
+                easing: "ease-out",
+                delay: Number.isFinite(delay) ? delay : 0,
+                fill: "forwards",
+              },
+            );
+            revealAnimations.push(animation);
             revealObserver.unobserve(entry.target);
           }
         });
@@ -120,6 +140,7 @@ export function ScrollEffects() {
       window.cancelAnimationFrame(rafId);
       lenis?.destroy();
       revealObserver.disconnect();
+      revealAnimations.forEach((animation) => animation.cancel());
       centerObserver?.disconnect();
       glowCards.forEach((card) => {
         card.removeEventListener("pointermove", onPointerMove);

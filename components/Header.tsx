@@ -10,6 +10,7 @@ const navLinks = [
   { href: "#format", label: "Format" },
   { href: "#guests", label: "Guests" },
   { href: "#host", label: "Host" },
+  { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -17,6 +18,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const [darkHeader, setDarkHeader] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -38,6 +40,19 @@ export function Header() {
     );
 
     observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const section = document.getElementById("future-guests");
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setDarkHeader(entry.isIntersecting),
+      { rootMargin: "-80px 0px -80% 0px", threshold: 0 },
+    );
+
+    observer.observe(section);
     return () => observer.disconnect();
   }, []);
 
@@ -147,20 +162,30 @@ export function Header() {
 
   const navLinkClass = (href: string) => {
     const isActive = activeSection === href.slice(1);
+    const linkColor = darkHeader
+      ? "text-white/80 hover:text-white"
+      : "text-[#223038]/78 hover:text-[#223038]";
+    const underlineColor = darkHeader
+      ? "after:bg-[#FFD93D]"
+      : "after:bg-[#0B98FF]";
     return [
-      "relative inline-flex min-h-11 items-center text-sm font-medium text-[#223038]/78 transition-colors duration-200 hover:text-[#223038]",
-      "after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:bg-[#0B98FF] after:transition-opacity after:duration-200",
-      isActive ? "text-[#223038] after:opacity-100" : "after:opacity-0",
+      "relative inline-flex min-h-11 items-center text-sm font-medium",
+      linkColor,
+      "after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:transition-opacity after:duration-200",
+      underlineColor,
+      isActive ? "after:opacity-100" : "after:opacity-0",
     ].join(" ");
   };
 
   const mobileNavLinkClass = (href: string) => {
     const isActive = activeSection === href.slice(1);
+    const linkColor = darkHeader
+      ? "text-white hover:bg-white/10"
+      : "text-[#223038]/78 hover:bg-white/45 hover:text-[#223038]";
     return [
-      "relative flex min-h-12 items-center whitespace-nowrap px-4 text-base font-medium transition-colors duration-200",
-      isActive
-        ? "text-[#223038]"
-        : "text-[#223038]/78 hover:bg-white/45 hover:text-[#223038]",
+      "relative flex min-h-12 items-center whitespace-nowrap px-4 text-base font-medium",
+      linkColor,
+      isActive ? "font-semibold" : "",
     ].join(" ");
   };
 
@@ -222,7 +247,11 @@ export function Header() {
                     <a
                       key={link.href}
                       href={link.href}
-                      className="rounded-lg px-3 py-3 text-sm font-medium text-[#223038]/80 transition-colors duration-200 hover:bg-[#F5F5F5] hover:text-[#223038]"
+                      className={`rounded-lg px-3 py-3 text-sm font-medium ${
+                        darkHeader
+                          ? "text-white/85 hover:bg-white/10 hover:text-white"
+                          : "text-[#223038]/80 hover:bg-[#F5F5F5] hover:text-[#223038]"
+                      }`}
                     >
                       {link.label}
                     </a>
@@ -231,7 +260,11 @@ export function Header() {
                     href={site.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 inline-flex min-h-11 items-center justify-center rounded-full bg-[#223038] px-4 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#31444f] sm:hidden"
+                    className={`mt-2 inline-flex min-h-11 items-center justify-center rounded-full px-4 py-2.5 text-sm font-medium sm:hidden ${
+                      darkHeader
+                        ? "bg-white text-[#050B1A] hover:bg-[#F3EFFF]"
+                        : "bg-[#223038] text-white hover:bg-[#31444f]"
+                    }`}
                   >
                     Suggest a Guest
                   </a>
@@ -247,7 +280,8 @@ export function Header() {
       <div
         className={[
           "fixed left-1/2 z-[60] w-[calc(100%-1.5rem)] -translate-x-1/2 px-0 md:max-w-fit",
-          "transition-all duration-200 ease-out",
+          darkHeader ? "dark-glass" : "",
+          "transition-[opacity,transform] duration-200 ease-out",
           "motion-reduce:transition-none",
           scrolled
             ? "translate-y-0 opacity-100"
@@ -257,7 +291,12 @@ export function Header() {
         aria-hidden={!scrolled}
         inert={!scrolled ? true : undefined}
       >
-        <div className="floating-glass-bar relative mx-auto flex h-[52px] items-center gap-2 rounded-2xl border border-[#223038]/10 px-2.5 shadow-[0_8px_30px_rgba(34,48,56,0.10)] sm:gap-5 sm:px-3 md:h-14">
+        <div
+          className={`floating-glass-bar relative mx-auto flex h-[52px] items-center gap-2 rounded-2xl border px-2.5 shadow-[0_8px_30px_rgba(34,48,56,0.10)] sm:gap-5 sm:px-3 md:h-14 ${
+            darkHeader ? "border-white/15" : "border-[#223038]/10"
+          }`}
+          data-dark={darkHeader}
+        >
           <a
             href="#"
             aria-label="Minds We Honour"
@@ -295,7 +334,11 @@ export function Header() {
               href={site.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden min-h-11 items-center justify-center rounded-full bg-[#223038] px-4 py-2 text-[0.8125rem] font-medium text-white transition-colors duration-200 hover:bg-[#31444f] md:inline-flex"
+              className={`hidden min-h-11 items-center justify-center rounded-full px-4 py-2 text-[0.8125rem] font-medium md:inline-flex ${
+                darkHeader
+                  ? "bg-white text-[#050B1A] hover:bg-[#F3EFFF]"
+                  : "bg-[#223038] text-white hover:bg-[#31444f]"
+              }`}
             >
               Suggest a Guest
             </a>
@@ -307,7 +350,11 @@ export function Header() {
               aria-expanded={mobileOpen}
               aria-controls="floating-mobile-menu"
               onClick={() => setMobileOpen((open) => !open)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-[#223038]/12 text-[#223038] transition-colors duration-200 hover:bg-white/50 md:hidden"
+              className={`inline-flex h-11 w-11 items-center justify-center rounded-[12px] border transition-colors duration-200 hover:bg-white/50 md:hidden ${
+                darkHeader
+                  ? "border-white/20 text-white hover:bg-white/10"
+                  : "border-[#223038]/12 text-[#223038]"
+              }`}
             >
               <svg
                 aria-hidden="true"
@@ -333,13 +380,15 @@ export function Header() {
           id="floating-mobile-menu"
           ref={panelRef}
           className={[
-            "floating-glass-bar absolute left-0 right-0 top-[calc(100%+0.625rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#223038]/10 p-2 shadow-[0_8px_30px_rgba(34,48,56,0.10)] md:hidden",
+            "floating-glass-bar absolute left-0 right-0 top-[calc(100%+0.625rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border p-2 shadow-[0_8px_30px_rgba(34,48,56,0.10)] md:hidden",
+            darkHeader ? "border-white/15" : "border-[#223038]/10",
             "transition-[opacity,transform] duration-[180ms] ease-out motion-reduce:transition-none",
             mobileOpen && scrolled
               ? "translate-y-0 opacity-100"
               : "pointer-events-none -translate-y-2 opacity-0",
           ].join(" ")}
           aria-hidden={!mobileOpen || !scrolled}
+          data-dark={darkHeader}
           inert={!mobileOpen || !scrolled ? true : undefined}
         >
           <nav

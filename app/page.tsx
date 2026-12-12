@@ -5,6 +5,7 @@ import { UpcomingConversation } from "@/components/UpcomingConversation";
 import { Guests } from "@/components/Guests";
 import { MeetHost } from "@/components/MeetHost";
 import { ForFutureGuests } from "@/components/ForFutureGuests";
+import { FAQ } from "@/components/FAQ";
 import { Contact } from "@/components/Contact";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
       <Guests />
       <MeetHost />
       <ForFutureGuests />
+      <FAQ />
       <Contact />
     </main>
   );
