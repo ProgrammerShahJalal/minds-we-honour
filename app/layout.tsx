@@ -60,7 +60,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${poppins.variable} h-full scroll-smooth`}>
+    <html
+      lang="en"
+      className={`${poppins.variable} h-full scroll-smooth`}
+      suppressHydrationWarning
+    >
       <body className="min-h-full bg-[#F5F5F5] font-sans text-[#223038] antialiased">
         <script
           dangerouslySetInnerHTML={{

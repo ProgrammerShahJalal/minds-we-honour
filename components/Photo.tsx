@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { getInitials } from "@/lib/images";
+import { getInitials } from "@/lib/initials";
 
 type PhotoProps = {
   src: string | null;
   name: string;
   sizes: string;
   className?: string;
-  priority?: boolean;
+  preload?: boolean;
 };
 
 export function Photo({
@@ -14,7 +14,7 @@ export function Photo({
   name,
   sizes,
   className = "",
-  priority = false,
+  preload = false,
 }: PhotoProps) {
   const initials = getInitials(name);
 
@@ -29,7 +29,7 @@ export function Photo({
           alt={`Photo of ${name}`}
           fill
           sizes={sizes}
-          priority={priority}
+          preload={preload}
           className="object-cover object-top"
         />
       ) : (

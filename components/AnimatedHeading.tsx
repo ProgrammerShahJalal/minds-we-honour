@@ -1,17 +1,12 @@
-"use client";
-
 import {
   Children,
   cloneElement,
   isValidElement,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
   type CSSProperties,
   type ReactElement,
   type ReactNode,
 } from "react";
+import { AnimatedHeadingClient } from "@/components/AnimatedHeadingClient";
 
 type AnimatedHeadingProps = {
   as: "h1" | "h2";
@@ -19,12 +14,26 @@ type AnimatedHeadingProps = {
   children: ReactNode;
   immediate?: boolean;
   id?: string;
+  delay?: number;
 };
 
 function getText(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
   if (!node) return "";
-  if (Array.isArray(node)) return node.map(getText).join("");
+  if (Array.isArray(node)) {
+    return node.reduce((label, child) => {
+      const text = getText(child);
+      if (!text) return label;
+      if (!label) return text;
+
+      const last = label[label.length - 1];
+      const first = text[0];
+      const needsSpace =
+        !/\s/.test(last) && !/\s/.test(first) && !/^[.,;:!?]/.test(text);
+
+      return `${label}${needsSpace ? " " : ""}${text}`;
+    }, "");
+  }
   if (isValidElement<{ children?: ReactNode }>(node)) {
     return getText(node.props.children);
   }
@@ -41,43 +50,9 @@ export function AnimatedHeading({
   children,
   immediate = false,
   id,
+  delay = 0,
 }: AnimatedHeadingProps) {
-  const ref = useRef<HTMLHeadingElement | null>(null);
-  const [visible, setVisible] = useState(false);
-  const text = useMemo(
-    () => getText(children).replace(/\s+/g, " ").trim(),
-    [children],
-  );
-  const totalWords = useMemo(
-    () => text.split(/\s+/).filter(Boolean).length,
-    [text],
-  );
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduceMotion.matches || immediate) {
-      const raf = window.requestAnimationFrame(() => setVisible(true));
-      return () => window.cancelAnimationFrame(raf);
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.3 },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [immediate]);
+  const text = getText(children).replace(/\s+/g, " ").trim();
 
   let wordIndex = 0;
 
@@ -90,7 +65,7 @@ export function AnimatedHeading({
 
       const current = wordIndex++;
       const style = {
-        ["--word-delay" as string]: `${current * 70}ms`,
+        ["--word-delay" as string]: `${delay + current * 70}ms`,
       } as CSSProperties;
 
       return (
@@ -130,8 +105,8 @@ export function AnimatedHeading({
       }
 
       const childProps = node.props;
-      const className = childProps.className || "";
-      const isUnderline = className.includes("draw-underline");
+      const childClassName = childProps.className || "";
+      const isUnderline = childClassName.includes("draw-underline");
 
       if (isUnderline) {
         const processedChildren = Children.map(
@@ -153,10 +128,7 @@ export function AnimatedHeading({
 
         return cloneElement(
           node as ReactElement<{ className?: string; children?: ReactNode }>,
-          {
-            key: keyPrefix,
-            className: `${className}${visible ? " is-visible" : ""}`,
-          },
+          { key: keyPrefix, className: childClassName },
           processedChildren,
         );
       }
@@ -176,19 +148,19 @@ export function AnimatedHeading({
     return null;
   };
 
-  const underlineDelay = Math.max(0, (totalWords - 1) * 70 + 450);
+  const content = renderNode(children, "root");
+  const underlineDelay = delay + Math.max(0, (wordIndex - 1) * 70 + 450);
 
   return (
-    <Tag
-      ref={ref as never}
+    <AnimatedHeadingClient
+      as={Tag}
+      className={className}
+      immediate={immediate}
       id={id}
-      className={`${className || ""} ah-heading${visible ? " is-visible" : ""}`.trim()}
-      aria-label={text}
-      style={{ ["--underline-delay" as string]: `${underlineDelay}ms` }}
+      label={text}
+      underlineDelay={underlineDelay}
     >
-      <span aria-hidden="true" className="ah-visual">
-        {renderNode(children, "root")}
-      </span>
-    </Tag>
+      {content}
+    </AnimatedHeadingClient>
   );
 }

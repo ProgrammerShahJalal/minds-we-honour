@@ -1,17 +1,20 @@
 import { Photo } from "@/components/Photo";
 import { getPublicImage } from "@/lib/images";
-import { getUpcomingGuest } from "@/data/guests";
+import { getHeroSnapshot } from "@/lib/hero-server";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
+import { UpcomingConversationGate } from "@/components/UpcomingConversationGate";
 
-export function UpcomingConversation() {
-  const guest = getUpcomingGuest();
+export async function UpcomingConversation() {
+  const { state } = await getHeroSnapshot();
+  const guest = state.kind === "upcoming" ? state.guest : undefined;
 
   if (!guest) return null;
 
   const photo = getPublicImage("guests", guest.slug);
 
   return (
-    <section className="px-5 py-18 sm:px-6 sm:py-24 lg:px-8">
+    <UpcomingConversationGate guest={guest}>
+      <section className="px-5 py-18 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -99,6 +102,7 @@ export function UpcomingConversation() {
           </div>
         </div>
       </div>
-    </section>
+      </section>
+    </UpcomingConversationGate>
   );
 }

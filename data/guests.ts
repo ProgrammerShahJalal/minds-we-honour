@@ -7,6 +7,7 @@ export type Guest = {
   company: string;
   location: string;
   localTime: string;
+  startsAt: string;
   intro: string;
   date: string;
   time: string;
@@ -26,6 +27,7 @@ export const guests: Guest[] = [
     company: "TerraXOJ",
     location: "Kelowna, British Columbia, Canada",
     localTime: "9:00 AM",
+    startsAt: "2026-12-13T09:00:00-07:00",
     date: "Sunday, 13 December 2026",
     time: "9:00 AM Kelowna time and 10:00 PM Dhaka time",
     duration: "About 25 minutes",
@@ -45,7 +47,3 @@ export const guests: Guest[] = [
     ],
   },
 ];
-
-export function getUpcomingGuest(): Guest | undefined {
-  return guests.find((guest) => guest.status === "Upcoming");
-}
