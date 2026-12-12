@@ -1,5 +1,6 @@
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { DarkGlowCards } from "@/components/DarkGlowCards";
+import { EmberCanvas } from "@/components/EmberCanvas";
 
 const points = [
   {
@@ -34,6 +35,7 @@ export function About() {
       id="about"
       className="dark-panel dark-panel--series relative px-5 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
     >
+      <EmberCanvas />
       <div className="dark-panel-content mx-auto max-w-7xl text-center">
         <p className="section-label" data-reveal="text">
           About the series
@@ -56,7 +58,7 @@ export function About() {
           </span>
         </AnimatedHeading>
         <p
-          className="mx-auto mt-7 max-w-2xl text-base leading-8 text-white/80 sm:text-lg"
+          className="about-intro mx-auto mt-7 max-w-2xl text-base leading-8 sm:text-lg"
           data-reveal="text"
           style={{ ["--reveal-delay" as string]: "180ms" }}
         >

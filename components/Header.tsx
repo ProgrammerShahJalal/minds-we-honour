@@ -19,6 +19,7 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [darkHeader, setDarkHeader] = useState(false);
+  const [fireHeader, setFireHeader] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -79,6 +80,12 @@ export function Header() {
           });
           setDarkHeader(
             [...intersectingSections.values()].some(Boolean),
+          );
+          const aboutSection = sections.find(
+            (section) => section.id === "about",
+          );
+          setFireHeader(
+            Boolean(aboutSection && intersectingSections.get(aboutSection)),
           );
         },
         {
@@ -207,9 +214,11 @@ export function Header() {
     const linkColor = darkHeader
       ? "text-white/80 hover:text-white"
       : "text-[#223038]/78 hover:text-[#223038]";
-    const underlineColor = darkHeader
-      ? "after:bg-[#FFD93D]"
-      : "after:bg-[#0B98FF]";
+    const underlineColor = fireHeader
+      ? "after:bg-[#FFB347]"
+      : darkHeader
+        ? "after:bg-[#FFD93D]"
+        : "after:bg-[#0B98FF]";
     return [
       "relative inline-flex min-h-11 items-center text-sm font-medium",
       linkColor,

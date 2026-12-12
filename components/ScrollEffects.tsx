@@ -7,7 +7,19 @@ export function ScrollEffects() {
   useEffect(() => {
     const root = document.documentElement;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const backToTopLink = document.querySelector<HTMLElement>(
+      ".footer-back-to-top",
+    );
     root.dataset.js = "true";
+
+    const updateBackToTopVisibility = () => {
+      backToTopLink?.classList.toggle("is-visible", window.scrollY > 160);
+    };
+
+    updateBackToTopVisibility();
+    window.addEventListener("scroll", updateBackToTopVisibility, {
+      passive: true,
+    });
 
     let lenis: Lenis | null = null;
     let rafId = 0;
@@ -48,6 +60,7 @@ export function ScrollEffects() {
     if (reduceMotion.matches) {
       return () => {
         document.removeEventListener("click", onAnchorClick);
+        window.removeEventListener("scroll", updateBackToTopVisibility);
         delete root.dataset.js;
       };
     }
@@ -147,6 +160,7 @@ export function ScrollEffects() {
         card.removeEventListener("pointerleave", onPointerLeave);
       });
       document.removeEventListener("click", onAnchorClick);
+      window.removeEventListener("scroll", updateBackToTopVisibility);
       delete root.dataset.js;
     };
   }, []);
