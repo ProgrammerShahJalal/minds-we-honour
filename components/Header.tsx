@@ -257,13 +257,13 @@ export function Header() {
 
           <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="text-sm font-medium text-[#223038]/78 transition-colors duration-200 hover:text-[#223038]"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -295,7 +295,7 @@ export function Header() {
               <div className="absolute right-0 top-[calc(100%+0.75rem)] w-56 rounded-2xl border border-[#223038]/10 bg-white p-3 shadow-[0_12px_40px_rgba(34,48,56,0.08)]">
                 <nav aria-label="Mobile" className="flex flex-col">
                   {navLinks.map((link) => (
-                    <a
+                    <Link
                       key={link.href}
                       href={link.href}
                       className={`rounded-lg px-3 py-3 text-sm font-medium ${
@@ -305,7 +305,7 @@ export function Header() {
                       }`}
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   ))}
                   <a
                     href={site.whatsapp}
@@ -373,10 +373,10 @@ export function Header() {
 
           <nav aria-label="Primary floating" className="hidden items-center gap-5 md:flex">
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className={navLinkClass(link.href)}>
+              <Link key={link.href} href={link.href} className={navLinkClass(link.href)}>
                 {link.label}
                 {activeSection === link.href.slice(2) && <span className="sr-only">(current section)</span>}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -450,7 +450,7 @@ export function Header() {
               const isActive = activeSection === link.href.slice(2);
 
               return (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
@@ -464,7 +464,7 @@ export function Header() {
                     />
                   )}
                   <span>{link.label}</span>
-                </a>
+                </Link>
               );
             })}
           </nav>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { CalendarDays } from "lucide-react";
 
@@ -162,7 +163,12 @@ export function HowItWorks() {
                 >
                   <div className="hiw-visual" aria-hidden="true">
                     {/* Same silk wave on every card, recoloured per step. */}
-                    <img src={step.image} alt="" loading="lazy" />
+                    <Image
+                      src={step.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
+                    />
                   </div>
                   <span className="hiw-grain" aria-hidden="true" />
                   <div className="hiw-content">
