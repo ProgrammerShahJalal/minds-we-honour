@@ -6,12 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 
 const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#format", label: "Format" },
-  { href: "#guests", label: "Guests" },
-  { href: "#host", label: "Host" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#format", label: "Format" },
+  { href: "/#guests", label: "Guests" },
+  { href: "/#host", label: "Host" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Header() {
@@ -106,7 +106,7 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = navLinks.map((link) => link.href.slice(1));
+    const sectionIds = navLinks.map((link) => link.href.slice(2));
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -210,7 +210,7 @@ export function Header() {
   }, [mobileOpen]);
 
   const navLinkClass = (href: string) => {
-    const isActive = activeSection === href.slice(1);
+    const isActive = activeSection === href.slice(2);
     const linkColor = darkHeader
       ? "text-white/80 hover:text-white"
       : "text-[#223038]/78 hover:text-[#223038]";
@@ -229,7 +229,7 @@ export function Header() {
   };
 
   const mobileNavLinkClass = (href: string) => {
-    const isActive = activeSection === href.slice(1);
+    const isActive = activeSection === href.slice(2);
     const linkColor = darkHeader
       ? "text-white hover:bg-white/10"
       : "text-[#223038]/78 hover:bg-white/45 hover:text-[#223038]";
@@ -375,7 +375,7 @@ export function Header() {
             {navLinks.map((link) => (
               <a key={link.href} href={link.href} className={navLinkClass(link.href)}>
                 {link.label}
-                {activeSection === link.href.slice(1) && <span className="sr-only">(current section)</span>}
+                {activeSection === link.href.slice(2) && <span className="sr-only">(current section)</span>}
               </a>
             ))}
           </nav>
@@ -447,7 +447,7 @@ export function Header() {
             className="flex flex-col divide-y divide-[#223038]/10"
           >
             {navLinks.map((link) => {
-              const isActive = activeSection === link.href.slice(1);
+              const isActive = activeSection === link.href.slice(2);
 
               return (
                 <a

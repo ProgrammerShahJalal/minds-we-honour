@@ -21,12 +21,12 @@ const socialItems: { label: string; href: string | null | undefined; Icon: IconT
 ];
 
 const footerLinks = [
-  { label: "About", href: "#about" },
-  { label: "Format", href: "#format" },
-  { label: "Guests", href: "#guests" },
-  { label: "Host", href: "#host" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "/#about" },
+  { label: "Format", href: "/#format" },
+  { label: "Guests", href: "/#guests" },
+  { label: "Host", href: "/#host" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function Footer() {
@@ -108,6 +108,10 @@ export function Footer() {
 
       <div className="signature-footer-bottom">
         <p>&copy; <CurrentYear /> {site.name}</p>
+        <p className="footer-legal-links">
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms and Conditions</a>
+        </p>
         <p>
           Built by{" "}
           <a href="https://shah-jalal.netlify.app" target="_blank" rel="noopener noreferrer">
