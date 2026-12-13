@@ -15,7 +15,8 @@ export function UpcomingCountdown({
 
   useEffect(() => {
     const update = () => setNow(Date.now());
-    const interval = window.setInterval(update, 60_000);
+    update();
+    const interval = window.setInterval(update, 1_000);
     return () => window.clearInterval(interval);
   }, []);
 

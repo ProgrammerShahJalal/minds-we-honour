@@ -243,7 +243,7 @@ export function Header() {
   return (
     <>
       <header className="border-b border-[#223038]/8 bg-[#F5F5F5]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 sm:px-6 lg:px-8">
           <Link href="/" className="group shrink-0" aria-label="Minds We Honour home">
             <Image
               src="/logo.svg"
@@ -251,7 +251,7 @@ export function Header() {
               width={270}
               height={72}
               priority
-              className="h-14 w-auto sm:h-[4.5rem]"
+              className="h-10 w-auto sm:h-12"
             />
           </Link>
 

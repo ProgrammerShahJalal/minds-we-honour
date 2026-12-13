@@ -75,6 +75,40 @@ export function getCityFromLocation(location: string): string {
   return city?.trim() || location;
 }
 
+export type CountdownParts = {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  happeningNow: boolean;
+};
+
+export function getCountdownParts(
+  guest: Guest,
+  now: number = Date.now(),
+): CountdownParts | null {
+  const start = parseGuestStart(guest);
+  if (start === null) return null;
+
+  const diff = start - now;
+
+  if (diff <= 0) {
+    return now - start < ACTIVE_UPCOMING_WINDOW_MS
+      ? { days: 0, hours: 0, minutes: 0, seconds: 0, happeningNow: true }
+      : null;
+  }
+
+  const totalSeconds = Math.floor(diff / 1_000);
+
+  return {
+    days: Math.floor(totalSeconds / (60 * 60 * 24)),
+    hours: Math.floor((totalSeconds % (60 * 60 * 24)) / (60 * 60)),
+    minutes: Math.floor((totalSeconds % (60 * 60)) / 60),
+    seconds: totalSeconds % 60,
+    happeningNow: false,
+  };
+}
+
 export function getCountdownLabel(
   guest: Guest,
   now: number = Date.now(),
@@ -88,26 +122,26 @@ export function getCountdownLabel(
     return now - start < ACTIVE_UPCOMING_WINDOW_MS ? "Happening now" : null;
   }
 
-  const totalMinutes = Math.ceil(diff / 60_000);
-  const days = Math.floor(totalMinutes / (60 * 24));
-  const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
-  const minutes = totalMinutes % 60;
+  const totalSeconds = Math.floor(diff / 1_000);
+  const days = Math.floor(totalSeconds / (60 * 60 * 24));
+  const hours = Math.floor((totalSeconds % (60 * 60 * 24)) / (60 * 60));
+  const minutes = Math.floor((totalSeconds % (60 * 60)) / 60);
+  const seconds = totalSeconds % 60;
+
+  const unit = (value: number, name: string) =>
+    `${value} ${name}${value === 1 ? "" : "s"}`;
 
   if (days > 0) {
-    const dayLabel = `${days} ${days === 1 ? "day" : "days"}`;
-    if (hours > 0) {
-      return `Starts in ${dayLabel} ${hours} ${hours === 1 ? "hour" : "hours"}`;
-    }
-    return `Starts in ${dayLabel}`;
+    return `Starts in ${unit(days, "day")} ${unit(hours, "hour")} ${unit(minutes, "minute")} ${unit(seconds, "second")}`;
   }
 
   if (hours > 0) {
-    const hourLabel = `${hours} ${hours === 1 ? "hour" : "hours"}`;
-    if (minutes > 0) {
-      return `Starts in ${hourLabel} ${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
-    }
-    return `Starts in ${hourLabel}`;
+    return `Starts in ${unit(hours, "hour")} ${unit(minutes, "minute")} ${unit(seconds, "second")}`;
   }
 
-  return `Starts in ${minutes} ${minutes === 1 ? "minute" : "minutes"}`;
+  if (minutes > 0) {
+    return `Starts in ${unit(minutes, "minute")} ${unit(seconds, "second")}`;
+  }
+
+  return `Starts in ${unit(seconds, "second")}`;
 }

@@ -22,7 +22,7 @@ export function FAQAccordion() {
             <button
               id={buttonId}
               type="button"
-              className="faq-question"
+              className="faq-question cursor-pointer"
               aria-expanded={isOpen}
               aria-controls={answerId}
               onClick={() => setOpenIndex(isOpen ? -1 : index)}

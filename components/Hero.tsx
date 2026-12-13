@@ -1,4 +1,5 @@
 import { AnimatedHeading } from "@/components/AnimatedHeading";
+import { HeroCountdown } from "@/components/HeroCountdown";
 import { HeroStage } from "@/components/HeroStage";
 import { MagneticLink } from "@/components/MagneticLink";
 import { guests } from "@/data/guests";
@@ -65,6 +66,9 @@ export async function Hero() {
               Suggest a Guest
             </MagneticLink>
           </div>
+          {initialState.kind === "upcoming" ? (
+            <HeroCountdown guest={initialState.guest} initialNow={now} />
+          ) : null}
         </div>
 
         <HeroStage

@@ -6,12 +6,11 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Clock3, Mic } from "lucide-react";
+import { Mic } from "lucide-react";
 import { Photo } from "@/components/Photo";
 import type { Guest } from "@/data/guests";
 import {
   getCityFromLocation,
-  getCountdownLabel,
   getEffectiveStatus,
   getHeroState,
   type HeroState,
@@ -93,10 +92,6 @@ function TiltCard({ className, children }: TiltCardProps) {
   );
 }
 
-function ClockIcon() {
-  return <Clock3 size={20} strokeWidth={1.6} aria-hidden="true" />;
-}
-
 function MicIcon() {
   return <Mic size={22} strokeWidth={1.6} aria-hidden="true" />;
 }
@@ -111,24 +106,6 @@ function PlayIcon() {
     >
       <path d="M9 7.5v9l7-4.5-7-4.5Z" fill="currentColor" />
     </svg>
-  );
-}
-
-function CityClock({
-  city,
-  time,
-  open = false,
-}: {
-  city: string;
-  time: string;
-  open?: boolean;
-}) {
-  return (
-    <div className={`hero-city-clock${open ? " hero-city-clock-open" : ""}`}>
-      <ClockIcon />
-      <span className="hero-clock-city">{city}</span>
-      <span className="hero-clock-time">{time}</span>
-    </div>
   );
 }
 
@@ -153,7 +130,7 @@ export function HeroStage({
     };
 
     tick();
-    const interval = window.setInterval(tick, 60_000);
+    const interval = window.setInterval(tick, 1_000);
 
     return () => window.clearInterval(interval);
   }, [guests]);
@@ -176,11 +153,9 @@ export function HeroStage({
   const guest = state.kind === "invitation" ? null : state.guest;
   const guestCity = guest ? getCityFromLocation(guest.location) : null;
   const guestPhoto = guest ? (guestPhotos[guest.slug] ?? null) : null;
-  const countdown =
-    state.kind === "upcoming" ? getCountdownLabel(state.guest, now) : null;
   const chipValue =
     state.kind === "upcoming"
-      ? countdown
+      ? state.guest.date
       : state.kind === "latest"
         ? getEffectiveStatus(state.guest, now)
         : "One seat open";
@@ -348,19 +323,6 @@ export function HeroStage({
               ) : null}
             </div>
           </div>
-        )}
-      </div>
-
-      <div
-        className="hero-city-clocks"
-        data-reveal="text"
-        style={{ ["--reveal-delay" as string]: "520ms" }}
-      >
-        <CityClock city={host.city} time={host.localTime} />
-        {guest && guestCity ? (
-          <CityClock city={guestCity} time={guest.localTime} />
-        ) : (
-          <CityClock city="Your city" time="An open seat" open />
         )}
       </div>
     </div>
