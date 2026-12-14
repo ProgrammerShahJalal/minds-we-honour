@@ -1,9 +1,21 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
 export function ScrollEffects() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.js = "true";
+
+    return () => {
+      delete root.dataset.js;
+    };
+  }, []);
+
   useEffect(() => {
     const root = document.documentElement;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -54,14 +66,13 @@ export function ScrollEffects() {
 
     const revealElements = Array.from(
       document.querySelectorAll<HTMLElement>("[data-reveal]"),
-    );
+    ).filter((element) => !(element.dataset.revealed === "true" && element.isConnected));
     const revealAnimations: Animation[] = [];
 
     if (reduceMotion.matches) {
       return () => {
         document.removeEventListener("click", onAnchorClick);
         window.removeEventListener("scroll", updateBackToTopVisibility);
-        delete root.dataset.js;
       };
     }
 
@@ -102,6 +113,7 @@ export function ScrollEffects() {
                 fill: "forwards",
               },
             );
+            element.dataset.revealed = "true";
             revealAnimations.push(animation);
             revealObserver.unobserve(entry.target);
           }
@@ -153,7 +165,12 @@ export function ScrollEffects() {
       window.cancelAnimationFrame(rafId);
       lenis?.destroy();
       revealObserver.disconnect();
-      revealAnimations.forEach((animation) => animation.cancel());
+      revealAnimations.forEach((animation) => {
+        const target = (animation.effect as KeyframeEffect | null)?.target;
+        if (!(target instanceof Element) || !target.isConnected) {
+          animation.cancel();
+        }
+      });
       centerObserver?.disconnect();
       glowCards.forEach((card) => {
         card.removeEventListener("pointermove", onPointerMove);
@@ -161,9 +178,8 @@ export function ScrollEffects() {
       });
       document.removeEventListener("click", onAnchorClick);
       window.removeEventListener("scroll", updateBackToTopVisibility);
-      delete root.dataset.js;
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

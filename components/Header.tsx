@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 
@@ -15,6 +16,7 @@ const navLinks = [
 ];
 
 export function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -52,7 +54,11 @@ export function Header() {
       .map((id) => document.getElementById(id))
       .filter((element): element is HTMLElement => Boolean(element));
 
-    if (sections.length === 0) return;
+    if (sections.length === 0) {
+      setDarkHeader(false);
+      setFireHeader(false);
+      return;
+    }
 
     let observer: IntersectionObserver | null = null;
     const intersectingSections = new Map<HTMLElement, boolean>();
@@ -103,7 +109,7 @@ export function Header() {
       observer?.disconnect();
       window.removeEventListener("resize", observeAtFloatingHeaderCenter);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const sectionIds = navLinks.map((link) => link.href.slice(2));
@@ -111,7 +117,10 @@ export function Header() {
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
 
-    if (sections.length === 0) return;
+    if (sections.length === 0) {
+      setActiveSection("");
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -129,7 +138,7 @@ export function Header() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     const desktopQuery = window.matchMedia("(min-width: 768px)");
