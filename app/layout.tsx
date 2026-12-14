@@ -7,6 +7,66 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ScrollEffects } from "@/components/ScrollEffects";
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: site.name,
+      url: site.url,
+      description: site.description,
+      inLanguage: "en",
+      publisher: { "@id": `${site.url}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: site.host.name,
+      url: site.url,
+      jobTitle: site.host.role,
+      email: site.email,
+      image: `${site.url}/md-shah-jalal.jpeg`,
+      homeLocation: {
+        "@type": "Place",
+        name: site.host.location,
+      },
+      sameAs: [
+        site.socials.linkedin,
+        site.socials.facebook,
+        site.socials.instagram,
+        site.socials.youtube,
+        site.host.website,
+        site.host.siteready,
+      ],
+    },
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      url: site.url,
+      logo: `${site.url}/logo.svg`,
+      email: site.email,
+      founder: { "@id": `${site.url}/#person` },
+      sameAs: [
+        site.socials.linkedin,
+        site.socials.facebook,
+        site.socials.instagram,
+        site.socials.youtube,
+      ],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "guest suggestions",
+          email: site.email,
+          telephone: site.whatsappNumber,
+          availableLanguage: ["en", "bn"],
+        },
+      ],
+    },
+  ],
+};
+
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
@@ -66,6 +126,12 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body id="top" className="min-h-full bg-[#F5F5F5] font-sans text-[#223038] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\u003c"),
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html:
