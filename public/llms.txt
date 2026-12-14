@@ -4,29 +4,27 @@
 
 Minds We Honour shares real stories, lessons, and experiences from people building meaningful work. Conversations are usually 25 minutes on Google Meet, questions are shared in advance, and recording/publication happens only with guest consent.
 
-## Key pages
+## Pages
 
-- Home: https://minds-we-honour.vercel.app/
-- Privacy Policy: https://minds-we-honour.vercel.app/privacy
-- Terms and Conditions: https://minds-we-honour.vercel.app/terms
-- Sitemap: https://minds-we-honour.vercel.app/sitemap.xml
+- [Home](https://minds-we-honour.vercel.app/): Overview of the conversation series, host, format, guests, and contact details
+- [Privacy Policy](https://minds-we-honour.vercel.app/privacy): How information and recording consent are handled
+- [Terms and Conditions](https://minds-we-honour.vercel.app/terms): Participation, recording, and publication terms
+- [Sitemap](https://minds-we-honour.vercel.app/sitemap.xml): XML sitemap for crawlers
 
 ## Host
 
-- Name: Md Shah Jalal
-- Role: Software Engineer and Founder, SiteReady
-- Location: Dhaka, Bangladesh
-- Email: shah.jalal.ju.bd@gmail.com
-- WhatsApp: +880 1303 856 860
-- Website: https://shah-jalal.netlify.app
-- LinkedIn: https://www.linkedin.com/in/ProgrammerShahJalal/
+- [Md Shah Jalal](https://shah-jalal.netlify.app): Software Engineer and Founder, SiteReady (Dhaka, Bangladesh)
+- [LinkedIn](https://www.linkedin.com/in/ProgrammerShahJalal/)
+- [SiteReady](https://sitereadybd.vercel.app)
+- Email: [shah.jalal.ju.bd@gmail.com](mailto:shah.jalal.ju.bd@gmail.com)
+- WhatsApp: [+880 1303 856 860](https://wa.me/8801303856860)
 
 ## Social profiles
 
-- LinkedIn: https://www.linkedin.com/in/ProgrammerShahJalal/
-- Facebook: https://www.facebook.com/shahjalal.programmer/
-- Instagram: https://www.instagram.com/shahjalal.programmer/
-- YouTube: https://www.youtube.com/@shahjalal_programmer/
+- [LinkedIn](https://www.linkedin.com/in/ProgrammerShahJalal/)
+- [Facebook](https://www.facebook.com/shahjalal.programmer/)
+- [Instagram](https://www.instagram.com/shahjalal.programmer/)
+- [YouTube](https://www.youtube.com/@shahjalal_programmer/)
 
 ## About the conversations
 
