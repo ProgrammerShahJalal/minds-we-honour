@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
 
 export function ScrollEffects() {
   const pathname = usePathname();
@@ -33,7 +32,7 @@ export function ScrollEffects() {
       passive: true,
     });
 
-    let lenis: Lenis | null = null;
+    let lenis: import("lenis").default | null = null;
     let rafId = 0;
 
     const getOffset = () => 88;
@@ -76,18 +75,25 @@ export function ScrollEffects() {
       };
     }
 
-    lenis = new Lenis({
-      duration: 1.1,
-      smoothWheel: true,
-      touchMultiplier: 1,
-    });
+    let cancelled = false;
 
-    const raf = (time: number) => {
-      lenis?.raf(time);
+    (async () => {
+      const { default: Lenis } = await import("lenis");
+      if (cancelled) return;
+
+      lenis = new Lenis({
+        duration: 1.1,
+        smoothWheel: true,
+        touchMultiplier: 1,
+      });
+
+      const raf = (time: number) => {
+        lenis?.raf(time);
+        rafId = window.requestAnimationFrame(raf);
+      };
+
       rafId = window.requestAnimationFrame(raf);
-    };
-
-    rafId = window.requestAnimationFrame(raf);
+    })();
 
     const revealObserver = new IntersectionObserver(
       (entries) => {
@@ -162,6 +168,7 @@ export function ScrollEffects() {
     }
 
     return () => {
+      cancelled = true;
       window.cancelAnimationFrame(rafId);
       lenis?.destroy();
       revealObserver.disconnect();

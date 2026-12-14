@@ -30,6 +30,9 @@ export function Photo({
           fill
           sizes={sizes}
           preload={preload}
+          loading={preload ? "eager" : "lazy"}
+          fetchPriority={preload ? "high" : "auto"}
+          decoding="async"
           className="object-cover object-top"
         />
       ) : (

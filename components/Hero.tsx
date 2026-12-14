@@ -1,11 +1,15 @@
+import dynamic from "next/dynamic";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
-import { HeroCountdown } from "@/components/HeroCountdown";
 import { HeroStage } from "@/components/HeroStage";
 import { MagneticLink } from "@/components/MagneticLink";
 import { guests } from "@/data/guests";
 import { site } from "@/data/site";
 import { getHeroSnapshot } from "@/lib/hero-server";
 import { getPublicImage } from "@/lib/images";
+
+const HeroCountdown = dynamic(() =>
+  import("@/components/HeroCountdown").then((mod) => mod.HeroCountdown),
+);
 
 export async function Hero() {
   const { now, state: initialState } = await getHeroSnapshot();
