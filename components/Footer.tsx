@@ -13,8 +13,12 @@ import { ArrowUp } from "lucide-react";
 import { CurrentYear } from "@/components/CurrentYear";
 import Image from "next/image";
 
+const linkedinItems = [
+  { label: "Minds We Honour", ariaLabel: "Minds We Honour on LinkedIn", href: site.socials.linkedinPage },
+  { label: "Md Shah Jalal", ariaLabel: "Md Shah Jalal on LinkedIn", href: site.socials.linkedin },
+];
+
 const socialItems: { label: string; href: string | null | undefined; Icon: IconType }[] = [
-  { label: "LinkedIn", href: site.socials.linkedin, Icon: FaLinkedinIn },
   { label: "Facebook", href: site.socials.facebook, Icon: FaFacebookF },
   { label: "Instagram", href: site.socials.instagram, Icon: FaInstagram },
   { label: "YouTube", href: site.socials.youtube, Icon: FaYoutube },
@@ -76,6 +80,24 @@ export function Footer() {
             </a>
           ))}
         </nav>
+
+        <ul className="footer-linkedin-list" aria-label="LinkedIn links">
+          {linkedinItems.map(({ label, ariaLabel, href }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-linkedin-button"
+                aria-label={ariaLabel}
+                title={ariaLabel}
+              >
+                <FaLinkedinIn size={18} aria-hidden="true" />
+                <span>{label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
 
         <ul className="footer-social-list" aria-label="Social links">
           {socialItems.map(({ label, href, Icon }) => (

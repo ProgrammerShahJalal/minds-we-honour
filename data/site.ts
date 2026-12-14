@@ -38,6 +38,7 @@ export const site = {
   },
   socials: {
     linkedin: "https://www.linkedin.com/in/ProgrammerShahJalal/",
+    linkedinPage: "https://www.linkedin.com/company/minds-we-honour/",
     facebook: "https://www.facebook.com/shahjalal.programmer/",
     instagram: "https://www.instagram.com/shahjalal.programmer/",
     youtube: "https://www.youtube.com/@shahjalal_programmer/",
