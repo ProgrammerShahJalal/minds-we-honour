@@ -25,7 +25,7 @@ export const site = {
     timeZone: "Dhaka time",
     bio: "I help growing businesses win customers and run smoother with websites, web apps, and custom software. Through Minds We Honour, I want to learn from people building meaningful work and share their stories with others.",
     headline:
-      "Software Engineer | Helping growing businesses win customers and run smoother with websites, web apps and custom software | 30+ projects, 10+ countries",
+      "Software Engineer | Helping growing businesses win customers and run smoother with websites, web apps and custom software | 30+ projects, 14 countries",
     photoSlug: "md-shah-jalal-v2",
     linkedin: "https://www.linkedin.com/in/ProgrammerShahJalal/",
     website: "https://shah-jalal.netlify.app",
@@ -33,7 +33,7 @@ export const site = {
     stats: [
       { value: 4.5, suffix: "+", label: "Years building software" },
       { value: 30, suffix: "+", label: "Projects delivered" },
-      { value: 10, suffix: "+", label: "Countries worldwide" },
+      { value: 14, suffix: "", label: "Countries worldwide" },
     ],
   },
   socials: {
