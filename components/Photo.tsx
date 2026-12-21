@@ -20,7 +20,7 @@ export function Photo({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#EBE6EF] ${className}`}
+      className={`relative overflow-hidden bg-[#e8f2e4] ${className}`}
       aria-label={src ? undefined : `${name} photo placeholder`}
     >
       {src ? (
@@ -36,10 +36,10 @@ export function Photo({
           className="object-cover object-top"
         />
       ) : (
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#DCECF8] to-[#EBE6EF]">
+        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#e8f2e4] to-[#e8f2e4]">
           <span
             aria-hidden="true"
-            className="select-none font-semibold tracking-[-0.04em] text-[#223038]/45"
+            className="select-none font-semibold tracking-[-0.04em] text-[#16302a]/45"
             style={{ fontSize: "clamp(1.5rem, 4vw, 2.75rem)" }}
           >
             {initials}

@@ -222,12 +222,12 @@ export function Header() {
     const isActive = activeSection === href.slice(2);
     const linkColor = darkHeader
       ? "text-white/80 hover:text-white"
-      : "text-[#223038]/78 hover:text-[#223038]";
+      : "text-[#16302a]/78 hover:text-[#16302a]";
     const underlineColor = fireHeader
-      ? "after:bg-[#FFB347]"
+      ? "after:bg-[#e3b341]"
       : darkHeader
-        ? "after:bg-[#FFD93D]"
-        : "after:bg-[#0B98FF]";
+        ? "after:bg-[#f2d38a]"
+        : "after:bg-[#0b6b4f]";
     return [
       "relative inline-flex min-h-11 items-center text-sm font-medium",
       linkColor,
@@ -241,7 +241,7 @@ export function Header() {
     const isActive = activeSection === href.slice(2);
     const linkColor = darkHeader
       ? "text-white hover:bg-white/10"
-      : "text-[#223038]/78 hover:bg-white/45 hover:text-[#223038]";
+      : "text-[#16302a]/78 hover:bg-white/45 hover:text-[#16302a]";
     return [
       "relative flex min-h-12 items-center whitespace-nowrap px-4 text-base font-medium",
       linkColor,
@@ -251,8 +251,8 @@ export function Header() {
 
   return (
     <>
-      <header className="border-b border-[#223038]/8 bg-[#F5F5F5]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 sm:px-6 lg:px-8">
+      <header className="border-b border-[#06231c]/8 bg-[#f7f3e8]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2.5 sm:gap-6 sm:px-6 lg:px-8">
           <Link href="/" className="group shrink-0" aria-label="Minds We Honour home">
             <Image
               src="/logo.svg"
@@ -260,7 +260,7 @@ export function Header() {
               width={270}
               height={72}
               priority
-              className="h-10 w-auto sm:h-12"
+              className="h-12 w-auto sm:h-14 lg:h-16"
             />
           </Link>
 
@@ -269,7 +269,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-[#223038]/78 transition-colors duration-200 hover:text-[#223038]"
+                className="text-sm font-medium text-[#16302a]/78 transition-colors duration-200 hover:text-[#16302a]"
               >
                 {link.label}
               </Link>
@@ -281,12 +281,12 @@ export function Header() {
               href={site.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden min-h-11 items-center justify-center rounded-full bg-[#223038] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#31444f] sm:inline-flex"
+              className="orbit-button orbit-button--premium max-sm:hidden"
             >
-              Suggest a Guest
+              <span className="orbit-button-label">Suggest a Guest</span>
             </a>
             <details className="group relative lg:hidden">
-              <summary className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-full border border-[#223038]/15 text-[#223038] transition-colors duration-200 hover:border-[#223038]/30 hover:bg-white [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-full border border-[#06231c]/15 text-[#16302a] transition-colors duration-200 hover:border-[#06231c]/30 hover:bg-white [&::-webkit-details-marker]:hidden">
                 <span className="sr-only">Open menu</span>
                 <svg
                   aria-hidden="true"
@@ -301,7 +301,7 @@ export function Header() {
                   <path d="M4 7h16M4 12h16M4 17h16" />
                 </svg>
               </summary>
-              <div className="absolute right-0 top-[calc(100%+0.75rem)] w-56 rounded-2xl border border-[#223038]/10 bg-white p-3 shadow-[0_12px_40px_rgba(34,48,56,0.08)]">
+              <div className="absolute right-0 top-[calc(100%+0.75rem)] w-56 rounded-2xl border border-[#06231c]/10 bg-white p-3 shadow-[0_12px_40px_rgba(6,35,28,0.08)]">
                 <nav aria-label="Mobile" className="flex flex-col">
                   {navLinks.map((link) => (
                     <Link
@@ -310,7 +310,7 @@ export function Header() {
                       className={`rounded-lg px-3 py-3 text-sm font-medium ${
                         darkHeader
                           ? "text-white/85 hover:bg-white/10 hover:text-white"
-                          : "text-[#223038]/80 hover:bg-[#F5F5F5] hover:text-[#223038]"
+                          : "text-[#16302a]/80 hover:bg-[#f7f3e8] hover:text-[#16302a]"
                       }`}
                     >
                       {link.label}
@@ -320,13 +320,11 @@ export function Header() {
                     href={site.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`mt-2 inline-flex min-h-11 items-center justify-center rounded-full px-4 py-2.5 text-sm font-medium sm:hidden ${
-                      darkHeader
-                        ? "bg-white text-[#050B1A] hover:bg-[#F3EFFF]"
-                        : "bg-[#223038] text-white hover:bg-[#31444f]"
+                    className={`orbit-button orbit-button--premium mt-2 sm:hidden ${
+                      darkHeader ? "orbit-button--light" : ""
                     }`}
                   >
-                    Suggest a Guest
+                    <span className="orbit-button-label">Suggest a Guest</span>
                   </a>
                 </nav>
               </div>
@@ -352,15 +350,15 @@ export function Header() {
         inert={!scrolled ? true : undefined}
       >
         <div
-          className={`floating-glass-bar relative mx-auto flex h-[52px] items-center gap-2 rounded-2xl border px-2.5 shadow-[0_8px_30px_rgba(34,48,56,0.10)] sm:gap-5 sm:px-3 md:h-14 ${
-            darkHeader ? "border-white/15" : "border-[#223038]/10"
+          className={`floating-glass-bar relative mx-auto flex h-[52px] items-center gap-2 rounded-2xl border px-2.5 shadow-[0_8px_30px_rgba(6,35,28,0.10)] sm:gap-5 sm:px-3 md:h-14 ${
+            darkHeader ? "border-white/15" : "border-[#06231c]/10"
           }`}
           data-dark={darkHeader}
         >
           <a
             href="#"
             aria-label="Minds We Honour"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] md:h-12 md:w-12"
             onClick={(event) => {
               event.preventDefault();
               setMobileOpen(false);
@@ -373,9 +371,9 @@ export function Header() {
             <Image
               src="/favicon.svg"
               alt=""
-              width={36}
-              height={36}
-              className="h-9 w-9"
+              width={44}
+              height={44}
+              className="h-10 w-10 md:h-11 md:w-11"
               aria-hidden="true"
             />
           </a>
@@ -394,13 +392,13 @@ export function Header() {
               href={site.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className={`hidden min-h-11 items-center justify-center rounded-full px-4 py-2 text-[0.8125rem] font-medium md:inline-flex ${
-                darkHeader
-                  ? "bg-white text-[#050B1A] hover:bg-[#F3EFFF]"
-                  : "bg-[#223038] text-white hover:bg-[#31444f]"
+              className={`orbit-button orbit-button--premium max-md:hidden ${
+                darkHeader ? "orbit-button--light" : ""
               }`}
             >
-              Suggest a Guest
+              <span className="orbit-button-label px-4 text-[0.8125rem]">
+                Suggest a Guest
+              </span>
             </a>
 
             <button
@@ -413,7 +411,7 @@ export function Header() {
               className={`inline-flex h-11 w-11 items-center justify-center rounded-[12px] border transition-colors duration-200 hover:bg-white/50 md:hidden ${
                 darkHeader
                   ? "border-white/20 text-white hover:bg-white/10"
-                  : "border-[#223038]/12 text-[#223038]"
+                  : "border-[#06231c]/12 text-[#16302a]"
               }`}
             >
               <svg
@@ -440,8 +438,8 @@ export function Header() {
           id="floating-mobile-menu"
           ref={panelRef}
           className={[
-            "floating-glass-bar absolute left-0 right-0 top-[calc(100%+0.625rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border p-2 shadow-[0_8px_30px_rgba(34,48,56,0.10)] md:hidden",
-            darkHeader ? "border-white/15" : "border-[#223038]/10",
+            "floating-glass-bar absolute left-0 right-0 top-[calc(100%+0.625rem)] max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border p-2 shadow-[0_8px_30px_rgba(6,35,28,0.10)] md:hidden",
+            darkHeader ? "border-white/15" : "border-[#06231c]/10",
             "transition-[opacity,transform] duration-[180ms] ease-out motion-reduce:transition-none",
             mobileOpen && scrolled
               ? "translate-y-0 opacity-100"
@@ -453,7 +451,7 @@ export function Header() {
         >
           <nav
             aria-label="Mobile floating"
-            className="flex flex-col divide-y divide-[#223038]/10"
+            className="flex flex-col divide-y divide-[#06231c]/10"
           >
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.slice(2);
@@ -469,7 +467,7 @@ export function Header() {
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute left-0 top-1/2 h-5 w-[2px] -translate-y-1/2 rounded-full bg-[#0B98FF]"
+                      className="absolute left-0 top-1/2 h-5 w-[2px] -translate-y-1/2 rounded-full bg-[#0b6b4f]"
                     />
                   )}
                   <span>{link.label}</span>
@@ -480,7 +478,7 @@ export function Header() {
           <div className="px-1 pb-1 pt-3">
             <a
               href={site.mailto}
-              className="orbit-button"
+              className="orbit-button orbit-button--premium"
               onClick={() => setMobileOpen(false)}
             >
               <span className="orbit-button-label">Suggest a Guest</span>

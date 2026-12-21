@@ -8,19 +8,19 @@ const COUNT_DURATION = 1400;
 
 const cardStyles = [
   {
-    image: "/images/hiw-wave-violet.jpg",
-    bottom: "#1D0B52",
-    glow: "rgba(123, 77, 232, 0.55)",
+    image: "/images/hiw-wave-emerald.jpg",
+    bottom: "#06231c",
+    glow: "rgba(11, 107, 79, 0.55)",
   },
   {
-    image: "/images/hiw-wave-blue.jpg",
-    bottom: "#050F3D",
-    glow: "rgba(36, 86, 214, 0.55)",
+    image: "/images/hiw-wave-emerald.jpg",
+    bottom: "#0b6b4f",
+    glow: "rgba(11, 107, 79, 0.55)",
   },
   {
-    image: "/images/hiw-wave-teal.jpg",
-    bottom: "#032636",
-    glow: "rgba(15, 168, 196, 0.5)",
+    image: "/images/hiw-wave-emerald.jpg",
+    bottom: "#06231c",
+    glow: "rgba(11, 107, 79, 0.5)",
   },
 ];
 

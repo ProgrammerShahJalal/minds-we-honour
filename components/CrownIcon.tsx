@@ -20,14 +20,14 @@ export function CrownIcon({ size, className }: CrownIconProps) {
     >
       <defs>
         <linearGradient id={gradientId} x1="10" y1="8" x2="90" y2="68" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#FFD93D" />
-          <stop offset="1" stopColor="#F5B83D" />
+          <stop stopColor="#f2d38a" />
+          <stop offset="1" stopColor="#e3b341" />
         </linearGradient>
       </defs>
       <path
         d="M12 20 35 41 50 9l15 32 23-21-9 43H21l-9-43Z"
         fill={`url(#${gradientId})`}
-        stroke="#C49328"
+        stroke="#b9821e"
         strokeWidth="2"
         strokeLinejoin="round"
       />
@@ -41,7 +41,7 @@ export function CrownIcon({ size, className }: CrownIconProps) {
       />
       <path
         d="M22 54h56M21 63h58"
-        stroke="#C49328"
+        stroke="#b9821e"
         strokeWidth="3"
         strokeLinecap="round"
       />
@@ -52,9 +52,9 @@ export function CrownIcon({ size, className }: CrownIconProps) {
         strokeWidth="1.5"
         strokeLinecap="round"
       />
-      <circle cx="12" cy="20" r="4" fill="#FFD93D" stroke="#C49328" strokeWidth="1.5" />
-      <circle cx="50" cy="9" r="4" fill="#FFD93D" stroke="#C49328" strokeWidth="1.5" />
-      <circle cx="88" cy="20" r="4" fill="#FFD93D" stroke="#C49328" strokeWidth="1.5" />
+      <circle cx="12" cy="20" r="4" fill="#f2d38a" stroke="#b9821e" strokeWidth="1.5" />
+      <circle cx="50" cy="9" r="4" fill="#f2d38a" stroke="#b9821e" strokeWidth="1.5" />
+      <circle cx="88" cy="20" r="4" fill="#f2d38a" stroke="#b9821e" strokeWidth="1.5" />
     </svg>
   );
 }

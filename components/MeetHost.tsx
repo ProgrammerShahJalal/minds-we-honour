@@ -77,10 +77,10 @@ export function MeetHost() {
                 className="aspect-[4/5] w-full"
               />
               <div className="host-photo-chip">
-                <p className="text-base font-semibold text-[#223038]">
+                <p className="text-base font-semibold text-[#16302a]">
                   {site.host.name}
                 </p>
-                <p className="mt-0.5 text-[0.8125rem] text-[#223038]/68">
+                <p className="mt-0.5 text-[0.8125rem] text-[#16302a]/68">
                   Host, {site.host.location}
                 </p>
               </div>
@@ -94,19 +94,19 @@ export function MeetHost() {
           </p>
           <AnimatedHeading
             as="h2"
-            className="mt-6 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-[3.25rem]"
+            className="mt-6 text-3xl leading-[1.05] text-[#16302a] sm:text-4xl lg:text-[3.25rem]"
           >
             Hi, I am Shah Jalal.
           </AnimatedHeading>
           <p
-            className="mt-4 text-base font-medium text-[#223038]/72"
+            className="mt-4 text-base font-medium text-[#16302a]/72"
             data-reveal="text"
             style={{ ["--reveal-delay" as string]: "100ms" }}
           >
             {site.host.role}
           </p>
           <p
-            className="mt-5 max-w-2xl text-base leading-8 text-[#223038]/78"
+            className="mt-5 max-w-2xl text-base leading-8 text-[#16302a]/78"
             data-reveal="text"
             style={{ ["--reveal-delay" as string]: "140ms" }}
           >

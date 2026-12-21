@@ -37,13 +37,13 @@ export async function UpcomingConversation() {
               </p>
               <AnimatedHeading
                 as="h2"
-                className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl"
+                className="mt-7 text-3xl leading-[1.05] text-[#16302a] sm:text-4xl lg:text-5xl"
               >
                 The next conversation.
               </AnimatedHeading>
             </div>
             <p
-              className="max-w-md text-sm leading-7 text-[#223038]/68"
+              className="max-w-md text-sm leading-7 text-[#16302a]/68"
               data-reveal="text"
               style={{ ["--reveal-delay" as string]: "120ms" }}
             >
@@ -73,16 +73,16 @@ export async function UpcomingConversation() {
 
               <div className="upcoming-copy">
                 <span className="upcoming-countdown display-date">{guest.date}</span>
-                <h3 className="mt-4 text-3xl leading-[1.02] text-[#223038] sm:text-4xl">
+                <h3 className="mt-4 text-3xl leading-[1.02] text-[#16302a] sm:text-4xl">
                   {guest.name}
                 </h3>
-                <p className="mt-3 text-base text-[#223038]/78">
+                <p className="mt-3 text-base text-[#16302a]/78">
                   {guest.role}, {guest.company}
                 </p>
-                <p className="mt-1 text-sm text-[#223038]/70">
+                <p className="mt-1 text-sm text-[#16302a]/70">
                   {guest.location}
                 </p>
-                <p className="mt-5 max-w-2xl text-sm leading-7 text-[#223038]/78 sm:text-base">
+                <p className="mt-5 max-w-2xl text-sm leading-7 text-[#16302a]/78 sm:text-base">
                   {guest.intro}
                 </p>
 
@@ -110,7 +110,7 @@ export async function UpcomingConversation() {
                 </dl>
 
                 <div className="mt-6">
-                  <p className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[#223038]/60">
+                  <p className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[#16302a]/60">
                     Topics we plan to explore
                   </p>
                   <ul className="mt-3 flex flex-wrap gap-2">
@@ -121,10 +121,10 @@ export async function UpcomingConversation() {
                         style={{
                           "--topic-accent":
                             index % 3 === 0
-                              ? "var(--accent-blue)"
+                              ? "var(--accent-emerald)"
                               : index % 3 === 1
-                                ? "var(--accent-light-blue)"
-                                : "var(--accent-violet)",
+                                ? "var(--accent-jade)"
+                                : "var(--accent-gold)",
                         } as React.CSSProperties}
                       >
                         {topic}

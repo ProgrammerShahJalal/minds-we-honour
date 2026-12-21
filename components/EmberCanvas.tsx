@@ -14,7 +14,7 @@ type Ember = {
   color: string;
 };
 
-const emberColors = ["#FFB347", "#FF6B2C", "#FFD93D"];
+const emberColors = ["#f2d38a", "#e3b341", "#bfead8"];
 const emberCount = 28;
 const frameInterval = 1000 / 30;
 

@@ -31,7 +31,7 @@ export function FAQ() {
           FAQ
         </p>
         <h2
-          className="display-heading mt-7 text-center text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl"
+          className="display-heading mt-7 text-center text-3xl leading-[1.05] text-[#16302a] sm:text-4xl lg:text-5xl"
           data-reveal="text"
         >
           Frequently asked{" "}

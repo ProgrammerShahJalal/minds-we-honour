@@ -29,14 +29,14 @@ export async function Hero() {
             as="h1"
             immediate
             delay={180}
-            className="mt-7 text-[2.5rem] leading-[0.96] text-[#223038] sm:text-[3.5rem] xl:text-[3.75rem]"
+            className="mt-7 text-[2.5rem] leading-[0.96] text-[#16302a] sm:text-[3.5rem] xl:text-[3.75rem]"
           >
             <span className="block">Real conversations.</span>
             <span className="block">Real journeys.</span>
             <span className="hero-headline-accent block">Real lessons.</span>
           </AnimatedHeading>
           <p
-            className="mt-6 text-base leading-8 text-[#223038]/78 sm:text-lg"
+            className="mt-6 text-base leading-8 text-[#16302a]/78 sm:text-lg"
             data-reveal="text"
             style={{ ["--reveal-delay" as string]: "760ms" }}
           >
@@ -52,9 +52,9 @@ export async function Hero() {
             {!isInvitation ? (
               <a
                 href="#guests"
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#223038] px-7 py-3 text-sm font-medium text-white hover:bg-[#31444f]"
+                className="orbit-button orbit-button--premium"
               >
-                Meet the Guests
+                <span className="orbit-button-label px-7">Meet the Guests</span>
               </a>
             ) : null}
             <MagneticLink
@@ -63,11 +63,11 @@ export async function Hero() {
               rel="noopener noreferrer"
               className={
                 isInvitation
-                  ? "inline-flex min-h-11 items-center justify-center rounded-full bg-[#223038] px-7 py-3 text-sm font-medium text-white hover:bg-[#31444f]"
-                  : "inline-flex min-h-11 items-center justify-center rounded-full border border-[#223038]/20 px-7 py-3 text-sm font-medium text-[#223038] hover:border-[#223038]/40 hover:bg-white"
+                  ? "orbit-button orbit-button--premium"
+                  : "orbit-button orbit-button--premium orbit-button--secondary"
               }
             >
-              Suggest a Guest
+              <span className="orbit-button-label px-7">Suggest a Guest</span>
             </MagneticLink>
           </div>
           {initialState.kind === "upcoming" ? (

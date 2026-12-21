@@ -81,6 +81,10 @@ const anton = Anton({
   display: "swap",
 });
 
+export const viewport = {
+  themeColor: "#06231c",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "Minds We Honour | Conversations by Md Shah Jalal",
@@ -132,7 +136,7 @@ export default function RootLayout({
       className={`${poppins.variable} ${anton.variable} h-full scroll-smooth`}
       suppressHydrationWarning
     >
-      <body id="top" className="min-h-full bg-[#F5F5F5] font-sans text-[#223038] antialiased">
+      <body id="top" className="min-h-full bg-[#f7f3e8] font-sans text-[#16302a] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

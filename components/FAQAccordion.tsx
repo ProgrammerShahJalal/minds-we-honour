@@ -35,14 +35,14 @@ export function FAQAccordion() {
                 <svg viewBox="0 0 24 24" fill="none">
                   <path
                     d="M5 12h14"
-                    stroke="#223038"
+                    stroke="#16302a"
                     strokeWidth="2"
                     strokeLinecap="round"
                   />
                   <path
                     className="faq-icon-vertical"
                     d="M12 5v14"
-                    stroke="#223038"
+                    stroke="#16302a"
                     strokeWidth="2"
                     strokeLinecap="round"
                   />

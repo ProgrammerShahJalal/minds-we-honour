@@ -7,53 +7,53 @@ const steps = [
     number: "01",
     title: "We agree on a time",
     text: "We find a time that feels comfortable and easy for the guest.",
-    top: "#7B4DE8",
-    mid: "#5B3BC4",
-    bottom: "#1D0B52",
-    light: "#D9C8FF",
-    bloom: "217, 200, 255",
-    accent: "#FFD93D",
-    glow: "rgba(123, 77, 232, 0.55)",
-    image: "/images/hiw-wave-violet.jpg",
+    top: "#0b6b4f",
+    mid: "#06231c",
+    bottom: "#06231c",
+    light: "#bfead8",
+    bloom: "191, 234, 216",
+    accent: "#e3b341",
+    glow: "rgba(11, 107, 79, 0.55)",
+    image: "/images/hiw-wave-emerald.jpg",
   },
   {
     number: "02",
     title: "I send the questions in advance",
     text: "You see the topics before we record, so there is nothing to guess.",
-    top: "#2456D6",
-    mid: "#173A9E",
-    bottom: "#050F3D",
-    light: "#7FA8FF",
-    bloom: "127, 168, 255",
-    accent: "#4BB3FD",
-    glow: "rgba(47, 111, 214, 0.55)",
-    image: "/images/hiw-wave-blue.jpg",
+    top: "#0b6b4f",
+    mid: "#0b6b4f",
+    bottom: "#06231c",
+    light: "#bfead8",
+    bloom: "191, 234, 216",
+    accent: "#2fa37c",
+    glow: "rgba(11, 107, 79, 0.55)",
+    image: "/images/hiw-wave-emerald.jpg",
   },
   {
     number: "03",
     title: "We talk for about 25 minutes on Google Meet",
     text: "A relaxed one-to-one conversation, a little shorter or longer if needed.",
-    top: "#0FA8C4",
-    mid: "#0B6E96",
-    bottom: "#032636",
-    light: "#8FE8F5",
-    bloom: "143, 232, 245",
-    accent: "#2DD4EE",
-    glow: "rgba(15, 168, 196, 0.5)",
-    image: "/images/hiw-wave-teal.jpg",
+    top: "#0b6b4f",
+    mid: "#0b6b4f",
+    bottom: "#06231c",
+    light: "#bfead8",
+    bloom: "191, 234, 216",
+    accent: "#2fa37c",
+    glow: "rgba(11, 107, 79, 0.5)",
+    image: "/images/hiw-wave-emerald.jpg",
   },
   {
     number: "04",
     title: "Short clips are shared only after guest approval",
     text: "If a clip is edited, you review it before anything is published.",
-    top: "#4FC48E",
-    mid: "#1F7A6B",
-    bottom: "#0B1F3A",
-    light: "#8CF0BC",
-    bloom: "140, 240, 188",
-    accent: "#6FE3A8",
-    glow: "rgba(79, 196, 142, 0.5)",
-    image: "/images/hiw-wave-green.jpg",
+    top: "#2fa37c",
+    mid: "#0b6b4f",
+    bottom: "#06231c",
+    light: "#bfead8",
+    bloom: "191, 234, 216",
+    accent: "#e3b341",
+    glow: "rgba(47, 163, 124, 0.5)",
+    image: "/images/hiw-wave-emerald.jpg",
   },
 ];
 
@@ -128,12 +128,12 @@ export function HowItWorks() {
             <p className="section-label" data-reveal="text">How it works</p>
             <AnimatedHeading
               as="h2"
-              className="mt-7 text-3xl leading-[1.05] text-[#223038] sm:text-4xl lg:text-5xl"
+              className="mt-7 text-3xl leading-[1.05] text-[#16302a] sm:text-4xl lg:text-5xl"
             >
               Simple, clear, and respectful.
             </AnimatedHeading>
           </div>
-          <p className="max-w-2xl text-base leading-8 text-[#223038]/76 lg:justify-self-end" data-reveal="text" style={{ ["--reveal-delay" as string]: "120ms" }}>
+          <p className="max-w-2xl text-base leading-8 text-[#16302a]/76 lg:justify-self-end" data-reveal="text" style={{ ["--reveal-delay" as string]: "120ms" }}>
             The format is meant to feel easy from the first message to the final
             clip. Every step is clear, and the guest stays in control.
           </p>
