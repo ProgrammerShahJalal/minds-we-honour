@@ -26,7 +26,7 @@ const notes = [
   },
   {
     title: "You stay in control",
-    text: "Edited clips are published only after your approval. A full copy of the original recording can be provided when agreed.",
+    text: "Clips go out only after your approval. Original copy available when agreed.",
   },
 ];
 
