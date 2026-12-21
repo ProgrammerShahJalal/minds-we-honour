@@ -8,7 +8,7 @@ export type Guest = {
   location: string;
   localTime: string;
   dhakaTime: string;
-  startsAt: string;
+  startsAt?: string;
   intro: string;
   date: string;
   time: string;
@@ -27,11 +27,10 @@ export const guests: Guest[] = [
     role: "Founder and CEO",
     company: "TerraXOJ",
     location: "Kelowna, British Columbia, Canada",
-    localTime: "9:00 AM",
-    dhakaTime: "10:00 PM",
-    startsAt: "2026-12-20T09:00:00-07:00",
-    date: "Sunday, 20 December 2026",
-    time: "9:00 AM Kelowna time and 10:00 PM Dhaka time",
+    localTime: "Canada",
+    dhakaTime: "Bangladesh",
+    date: "January 2027",
+    time: "Date and time to be announced",
     duration: "About 25 minutes",
     format: "Google Meet",
     status: "Upcoming",

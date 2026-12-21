@@ -9,6 +9,7 @@ export type HeroState =
   | { kind: "invitation" };
 
 export function parseGuestStart(guest: Guest): number | null {
+  if (!guest.startsAt) return null;
   const start = Date.parse(guest.startsAt);
   return Number.isFinite(start) ? start : null;
 }
@@ -17,7 +18,7 @@ export function isGuestUpcoming(guest: Guest, now: number = Date.now()): boolean
   if (guest.status !== "Upcoming") return false;
 
   const start = parseGuestStart(guest);
-  if (start === null) return false;
+  if (start === null) return true;
 
   return start + ACTIVE_UPCOMING_WINDOW_MS > now;
 }

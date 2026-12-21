@@ -1,6 +1,5 @@
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { Photo } from "@/components/Photo";
-import { UpcomingCountdown } from "@/components/UpcomingCountdown";
 import { UpcomingConversationGate } from "@/components/UpcomingConversationGate";
 import { CrownIcon } from "@/components/CrownIcon";
 import { getHeroSnapshot } from "@/lib/hero-server";
@@ -20,7 +19,7 @@ function InfoIcon({ name }: { name: keyof typeof infoIcons }) {
 }
 
 export async function UpcomingConversation() {
-  const { state, now } = await getHeroSnapshot();
+  const { state } = await getHeroSnapshot();
   const guest = state.kind === "upcoming" ? state.guest : undefined;
 
   if (!guest) return null;
@@ -73,9 +72,7 @@ export async function UpcomingConversation() {
               </div>
 
               <div className="upcoming-copy">
-                <span className="upcoming-countdown">
-                  <UpcomingCountdown guest={guest} initialNow={now} />
-                </span>
+                <span className="upcoming-countdown">{guest.date}</span>
                 <h3 className="mt-4 text-3xl leading-[1.02] text-[#223038] sm:text-4xl">
                   {guest.name}
                 </h3>
@@ -98,10 +95,7 @@ export async function UpcomingConversation() {
                   <div className="upcoming-info-tile">
                     <InfoIcon name="time" />
                     <dt>Time</dt>
-                    <dd>
-                      <span>{guest.localTime} Kelowna</span>
-                      <span>{guest.dhakaTime} Dhaka</span>
-                    </dd>
+                    <dd>{guest.time}</dd>
                   </div>
                   <div className="upcoming-info-tile">
                     <InfoIcon name="length" />

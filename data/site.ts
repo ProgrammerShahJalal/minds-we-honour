@@ -21,7 +21,7 @@ export const site = {
     location: "Dhaka, Bangladesh",
     city: "Dhaka",
     shortLocation: "Dhaka, Bangladesh",
-    localTime: "10:00 PM",
+    localTime: "Bangladesh",
     timeZone: "Dhaka time",
     bio: "I help growing businesses win customers and run smoother with websites, web apps, and custom software. Through Minds We Honour, I want to learn from people building meaningful work and share their stories with others.",
     headline:
