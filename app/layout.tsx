@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Anton, Poppins } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { site } from "@/data/site";
@@ -74,6 +74,13 @@ const poppins = Poppins({
   display: "swap",
 });
 
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "Minds We Honour | Conversations by Md Shah Jalal",
@@ -122,7 +129,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} h-full scroll-smooth`}
+      className={`${poppins.variable} ${anton.variable} h-full scroll-smooth`}
       suppressHydrationWarning
     >
       <body id="top" className="min-h-full bg-[#F5F5F5] font-sans text-[#223038] antialiased">

@@ -29,6 +29,7 @@
   --color-lavender: #ebe6ef;
   --color-page: #f5f5f5;
   --font-sans: var(--font-poppins);
+  --font-display: var(--font-anton);
 }
 
 @layer base {
@@ -3289,4 +3290,165 @@ html[data-js="true"]:not([data-reduce-motion="true"]) .ah-heading.is-visible .ah
     linear-gradient(rgba(10, 30, 70, 0.92), rgba(10, 30, 70, 0.92)) padding-box,
     linear-gradient(135deg, #0b98ff, #77baff) border-box;
   color: #ffffff;
+}
+
+/* Display typography: condensed JANUARY-style headings, Poppins elsewhere. */
+.ah-heading,
+.display-heading,
+.legal-title,
+.not-found-title {
+  font-family: var(--font-anton), var(--font-poppins), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.012em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+
+h1.ah-heading {
+  font-size: clamp(2.9rem, 6.2vw, 4.75rem);
+}
+
+h2.ah-heading,
+h2.display-heading {
+  font-size: clamp(2.35rem, 5vw, 4rem);
+}
+
+.ah-heading .ah-word {
+  background-image: linear-gradient(180deg, #223038 0%, #174a6b 52%, #0b98ff 118%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.ah-heading .hero-headline-accent .ah-word {
+  background-image: linear-gradient(180deg, #0068b9 0%, #0b98ff 62%, #4bb3fd 118%);
+}
+
+.dark-panel .ah-heading .ah-word,
+.contact-card .ah-heading .ah-word {
+  background-image: linear-gradient(180deg, #ffffff 0%, #d6efff 48%, #77baff 118%);
+}
+
+.ah-heading .series-heading-highlight .ah-word {
+  background-image: linear-gradient(180deg, #ffd93d 0%, #ffb347 55%, #ff6b2c 118%);
+}
+
+.ah-heading .future-heading-highlight .ah-word {
+  background-image: linear-gradient(180deg, #ffd93d 0%, #ffb347 118%);
+}
+
+.display-heading,
+.legal-title {
+  background-image: linear-gradient(180deg, #223038 0%, #174a6b 52%, #0b98ff 118%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.display-heading .faq-heading-gradient {
+  background-image: linear-gradient(180deg, #0068b9 0%, #0b98ff 55%, #7b4de8 118%);
+}
+
+.legal-title {
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
+}
+
+.legal-section h2 {
+  font-family: var(--font-anton), var(--font-poppins), sans-serif;
+  font-size: 1.625rem;
+  font-weight: 400;
+  letter-spacing: 0.012em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.not-found-code,
+.not-found-title {
+  font-family: var(--font-anton), var(--font-poppins), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+}
+
+.not-found-title {
+  background-image: linear-gradient(180deg, #ffffff 0%, #d6efff 52%, #77baff 118%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Prominent card and guest titles join the display system at readable sizes. */
+.upcoming-copy h3,
+.guest-card h3,
+.open-seat-title,
+.hiw-title,
+.dark-glow-title,
+.host-stat-number {
+  font-family: var(--font-anton), var(--font-poppins), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.012em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.upcoming-copy h3 {
+  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+  background-image: linear-gradient(180deg, #223038 0%, #174a6b 52%, #0b98ff 118%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.guest-card h3 {
+  font-size: 1.75rem;
+}
+
+.open-seat-title {
+  font-size: 1.875rem;
+}
+
+.hiw-title {
+  font-size: 1.5rem;
+}
+
+.dark-glow-title {
+  font-size: 1.375rem;
+  line-height: 1.08;
+}
+
+/* January 2027 gets the full reference treatment in the upcoming section. */
+.upcoming-countdown.display-date {
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-anton), var(--font-poppins), sans-serif;
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  font-weight: 400;
+  letter-spacing: 0.012em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  background-image: linear-gradient(180deg, #174a6b 0%, #0b98ff 58%, #77baff 118%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (max-width: 640px) {
+  h1.ah-heading {
+    font-size: clamp(2.65rem, 13vw, 3.4rem);
+  }
+
+  h2.ah-heading,
+  h2.display-heading {
+    font-size: clamp(2.15rem, 11vw, 2.9rem);
+  }
 }

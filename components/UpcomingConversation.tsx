@@ -72,7 +72,7 @@ export async function UpcomingConversation() {
               </div>
 
               <div className="upcoming-copy">
-                <span className="upcoming-countdown">{guest.date}</span>
+                <span className="upcoming-countdown display-date">{guest.date}</span>
                 <h3 className="mt-4 text-3xl leading-[1.02] text-[#223038] sm:text-4xl">
                   {guest.name}
                 </h3>
