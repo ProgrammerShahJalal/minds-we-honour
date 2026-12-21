@@ -4,6 +4,7 @@ import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { site } from "@/data/site";
 import { CrownIcon } from "@/components/CrownIcon";
 import { MagneticLink } from "@/components/MagneticLink";
+import { SilkBackground } from "@/components/SilkBackground";
 
 export function Guests() {
   const showSeat = guests.length < 3;
@@ -46,6 +47,7 @@ export function Guests() {
               data-reveal="card"
               style={{ ["--reveal-delay" as string]: `${guests.length * 80}ms` }}
             >
+              <SilkBackground seed={4} />
               <div className="open-seat-content">
                 <span className="open-seat-emblem">
                 <span className="open-seat-crown">

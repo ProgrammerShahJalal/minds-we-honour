@@ -12,7 +12,7 @@ export const faq = [
   {
     question: "Will I see the questions in advance?",
     answer:
-      "Yes. I share 5 to 10 questions before we talk. There are no surprise questions.",
+      "Yes. We share 5 to 10 questions before we talk. There are no surprise questions.",
   },
   {
     question: "Can I skip a question or stop?",
@@ -27,7 +27,7 @@ export const faq = [
   {
     question: "Who approves the clips, and where are they shared?",
     answer:
-      "Nothing is published without your permission, and you can review and approve edited clips first when agreed. Short clips may be shared on my personal LinkedIn, Facebook, Instagram and YouTube.",
+      "Nothing is published without your permission, and you can review and approve edited clips first when agreed. Short clips may be shared on our LinkedIn, Facebook, Instagram and YouTube.",
   },
   {
     question: "Does it cost anything?",
@@ -37,6 +37,6 @@ export const faq = [
   {
     question: "How can I suggest a guest or take part?",
     answer:
-      "Send me a name and a short note using the Suggest a Guest button, or email shah.jalal.ju.bd@gmail.com. A few lines is enough.",
+      "Send us a name and a short note using the Suggest a Guest button, or email shah.jalal.ju.bd@gmail.com. A few lines is enough.",
   },
 ] as const;

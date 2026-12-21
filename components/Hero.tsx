@@ -40,7 +40,7 @@ export async function Hero() {
             data-reveal="text"
             style={{ ["--reveal-delay" as string]: "760ms" }}
           >
-            I sit down with founders, business owners, and interesting people
+            We sit down with founders, business owners, and interesting people
             for relaxed 25-minute conversations about their work, experience,
             challenges, and the lessons behind their journey.
           </p>

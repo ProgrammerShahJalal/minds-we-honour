@@ -8,6 +8,7 @@ import {
 } from "react";
 import { Mic } from "lucide-react";
 import { Photo } from "@/components/Photo";
+import { SilkBackground } from "@/components/SilkBackground";
 import type { Guest } from "@/data/guests";
 import {
   getCityFromLocation,
@@ -173,6 +174,7 @@ export function HeroStage({
         className="hero-stage"
         data-inview={inView ? "true" : "false"}
       >
+        <SilkBackground seed={1} />
         <svg
           className="hero-stage-swirl"
           viewBox="0 0 720 520"
@@ -294,9 +296,9 @@ export function HeroStage({
 
         {state.kind === "invitation" ? (
           <div className="hero-stage-details hero-stage-invite">
-            <p className="hero-invite-question">Who should I talk to next?</p>
+            <p className="hero-invite-question">Who should we talk to next?</p>
             <p className="hero-invite-copy">
-              If someone comes to mind, I would love to hear from you.
+              If someone comes to mind, we would love to hear from you.
             </p>
           </div>
         ) : (

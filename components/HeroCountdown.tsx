@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Guest } from "@/data/guests";
+import { SilkBackground } from "@/components/SilkBackground";
 import { getCountdownParts } from "@/lib/hero";
 
 type HeroCountdownProps = {
@@ -44,6 +45,7 @@ export function HeroCountdown({ guest, initialNow }: HeroCountdownProps) {
       style={{ ["--reveal-delay" as string]: "960ms" }}
       aria-label={`Countdown to the conversation with ${guest.name} on ${guest.date}, ${guest.time}`}
     >
+      <SilkBackground seed={2} />
       <p className="hero-countdown-label">
         <span className="hero-chip-dot" aria-hidden="true" />
         Next conversation with {guest.name}

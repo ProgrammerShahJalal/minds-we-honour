@@ -1105,33 +1105,44 @@
     overflow: hidden;
   }
 
-  /* Periodic glaze sweep across the footer logo, a soft light band
-     passing roughly every 4 seconds, then resting. */
+  /* Glaze sweep over the square M mark only, never the wordmark text.
+     Mark geometry in logo-light.svg (viewBox 900x240): rect x=20 y=20
+     w=200 h=200 rx=46, i.e. left 2.222%, top 8.333%, width 22.222%,
+     height 83.333%, corner radius 23%. The pseudo-element is exactly
+     that square, clipped by its own border-radius, and the light band
+     moves via background-position so the box itself never travels. */
   .footer-large-logo::after {
     position: absolute;
-    inset: 0;
+    left: 2.222%;
+    top: 8.333%;
+    width: 22.222%;
+    height: 83.333%;
+    border-radius: 23%;
+    overflow: hidden;
     background: linear-gradient(
       105deg,
-      transparent 38%,
-      rgba(191, 234, 216, 0.1) 46%,
-      rgba(255, 255, 255, 0.22) 50%,
-      rgba(191, 234, 216, 0.1) 54%,
-      transparent 62%
+      transparent 30%,
+      rgba(242, 211, 138, 0.28) 42%,
+      rgba(255, 250, 235, 0.52) 50%,
+      rgba(242, 211, 138, 0.28) 58%,
+      transparent 70%
     );
+    background-size: 250% 100%;
+    background-position: 130% 0;
+    background-repeat: no-repeat;
     content: "";
     pointer-events: none;
-    transform: translateX(-110%);
     animation: footer-logo-glaze 5s ease-in-out infinite;
   }
 
   @keyframes footer-logo-glaze {
     0% {
-      transform: translateX(-110%);
+      background-position: 130% 0;
     }
 
     48%,
     100% {
-      transform: translateX(110%);
+      background-position: -30% 0;
     }
   }
 
@@ -3508,3 +3519,639 @@ h2.display-heading {
     font-size: clamp(2.15rem, 11vw, 2.9rem);
   }
 }
+
+/* ------------------------------------------------------------------
+   Flowing colour background (2026-12-21, fifth version).
+   Matched to Shah Jalal's Figma reference: ONE large smooth
+   S-curved silk wave always present in full combination, a broad
+   bright jade/mint crest ribbon sweeping diagonally, emerald
+   shoulders around it, deep shadow valleys in the corners.
+   Only the crest position sways side to side like fabric.
+   Overall brightness stays steady: no filter breathing, no
+   global dark/light pulsing, no image, no repeating stripes.
+   Text and buttons sit above, perfectly still and sharp.
+   ------------------------------------------------------------------ */
+.hero-stage,
+.hero-countdown,
+.dark-panel--future,
+.open-seat-card,
+.contact-card,
+.signature-footer,
+.not-found-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: #06231c;
+  background-image: none;
+}
+
+/* Footer keeps its gold accent line, now painted on the footer
+   itself because ::after carries the fold bands. */
+.signature-footer {
+  background-image: linear-gradient(
+    90deg,
+    #0b6b4f,
+    #e3b341 50%,
+    #bfead8
+  );
+  background-size: 100% 3px;
+  background-position: top left;
+  background-repeat: no-repeat;
+}
+
+/* Layer 1: the colour mesh itself. Large soft radial pools of
+   jade, emerald, mint, gold warmth and deep shadow over deep
+   emerald, each pool travelling its own path so the colour
+   visibly flows and undulates. Oversized + sway so edges
+   never show. z-index -1: behind content, above panel base. */
+.hero-stage::before,
+.hero-countdown::before,
+.dark-panel--future::before,
+.open-seat-card::before,
+.contact-card::before,
+.signature-footer::before,
+.not-found-card::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #06231c;
+  /* One S-crest, always in full combination: mint core inside a
+     broad jade crest ribbon, emerald shoulders, shadow corners,
+     deep emerald base. Colours only relocate as it sways, so
+     total luminance never pulses. */
+  background-image:
+    radial-gradient(
+      ellipse 72% 36% at 50% 42%,
+      rgba(191, 234, 216, 0.55),
+      rgba(191, 234, 216, 0) 68%
+    ),
+    radial-gradient(
+      ellipse 98% 54% at 46% 50%,
+      rgba(47, 163, 124, 0.92),
+      rgba(47, 163, 124, 0) 72%
+    ),
+    radial-gradient(
+      ellipse 82% 68% at 14% 18%,
+      rgba(11, 107, 79, 0.95),
+      rgba(11, 107, 79, 0) 74%
+    ),
+    radial-gradient(
+      ellipse 66% 56% at 2% 2%,
+      rgba(4, 21, 15, 0.92),
+      rgba(4, 21, 15, 0) 72%
+    ),
+    radial-gradient(
+      ellipse 72% 60% at 100% 100%,
+      rgba(4, 21, 15, 0.94),
+      rgba(4, 21, 15, 0) 74%
+    ),
+    linear-gradient(135deg, #0b6b4f 0%, #06231c 55%, #04150f 100%);
+  background-size:
+    200% 200%,
+    210% 210%,
+    190% 190%,
+    180% 180%,
+    190% 190%,
+    180% 180%;
+  background-repeat: no-repeat;
+  /* Endless, no perceptible start/end/reversal: layers orbit on
+     closed loops in different directions at prime-ish durations
+     (17s / 23s folds / 29s sway), so the combination never
+     visibly repeats and waves arrive from all around. */
+  animation:
+    colour-mesh-flow 17s linear infinite,
+    colour-background-sway 29s linear infinite;
+  will-change: background-position, transform;
+}
+
+/* Layer 2: defined diagonal silk-fold bands, pure colour.
+   Soft shadow -> emerald -> jade -> mint crest -> shadow,
+   travelling at a different speed so folds roll through the
+   mesh like silk catching light. Still behind the content. */
+.hero-stage::after,
+.hero-countdown::after,
+.dark-panel--future::after,
+.open-seat-card::after,
+.contact-card::after,
+.signature-footer::after,
+.not-found-card::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  /* Broad soft folds only, low alpha, no repeating stripes:
+     one wide shadow-to-crest-to-shadow sweep across the panel. */
+  background-image: linear-gradient(
+    115deg,
+    rgba(4, 21, 15, 0.22) 0%,
+    rgba(11, 107, 79, 0.06) 28%,
+    rgba(47, 163, 124, 0.18) 46%,
+    rgba(191, 234, 216, 0.22) 56%,
+    rgba(47, 163, 124, 0.1) 68%,
+    rgba(4, 21, 15, 0.22) 100%
+  );
+  background-size: 220% 220%;
+  background-repeat: no-repeat;
+  animation: colour-fold-flow 23s linear infinite;
+  will-change: background-position;
+}
+
+/* Per-panel variation: stagger + slightly different scrim depth
+   so panels never flow in sync and text stays readable.
+   The scrim is a static dark wash inside the mesh layer stack
+   via an extra background on the panel is not possible (pseudos
+   are behind), so readability comes from the deep base tones. */
+.hero-stage::before { animation-delay: -2s, -2s; }
+.hero-stage::after { animation-delay: -3s; }
+.hero-countdown::before { animation-delay: -6s, -6s; }
+.hero-countdown::after { animation-delay: -7s; }
+.dark-panel--future::before { animation-delay: -9s, -9s; }
+.dark-panel--future::after { animation-delay: -5s; }
+.open-seat-card::before { animation-delay: -4s, -4s; }
+.open-seat-card::after { animation-delay: -8s; }
+.contact-card::before { animation-delay: -11s, -11s; }
+.contact-card::after { animation-delay: -2s; }
+.signature-footer::before {
+  animation-delay: -7s, -7s;
+  opacity: 0.72;
+}
+.signature-footer::after {
+  animation-delay: -6s;
+  opacity: 0.6;
+}
+.not-found-card::before { animation-delay: -5s, -5s; }
+.not-found-card::after { animation-delay: -9s; }
+
+/* Hero keeps its inset highlight ring. */
+.hero-stage::before {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Copy and buttons above the flowing colour, still and sharp. */
+.contact-card > *,
+.open-seat-content,
+.hero-countdown > *,
+.not-found-card > *,
+.dark-panel-content,
+.signature-footer-main,
+.signature-footer-bottom {
+  position: relative;
+  z-index: 1;
+}
+
+/* The mesh pools travel: jade sweeps right-to-left across the
+   top, emerald rolls up the left, mint crest drifts diagonally,
+   gold warmth slides along the bottom, shadow breathes.
+   Colour waves are visible within 2-3 seconds of watching. */
+/* Closed elliptical orbits, no reversal point: mint/jade crest
+   orbits clockwise, emerald shoulder counter-orbits, shadow
+   valleys orbit opposite phase, base drifts slowest circle.
+   0% = 100% exactly, so the loop is seamless forever.
+   No filter, brightness constant, colours only relocate. */
+@keyframes colour-mesh-flow {
+  0% {
+    background-position:
+      62% 50%, 60% 50%, 42% 50%, 46% 54%, 54% 46%, 56% 50%;
+  }
+  25% {
+    background-position:
+      50% 57%, 50% 56%, 50% 43%, 54% 46%, 46% 54%, 50% 54%;
+  }
+  50% {
+    background-position:
+      38% 50%, 40% 50%, 58% 50%, 54% 46%, 46% 54%, 44% 50%;
+  }
+  75% {
+    background-position:
+      50% 43%, 50% 44%, 50% 57%, 46% 54%, 54% 46%, 50% 46%;
+  }
+  100% {
+    background-position:
+      62% 50%, 60% 50%, 42% 50%, 46% 54%, 54% 46%, 56% 50%;
+  }
+}
+
+/* Broad fold sweep orbits counter-clockwise on its own 23s
+   closed loop, arriving from a different direction than crest. */
+@keyframes colour-fold-flow {
+  0% { background-position: 38% 50%; }
+  25% { background-position: 50% 40%; }
+  50% { background-position: 62% 50%; }
+  75% { background-position: 50% 60%; }
+  100% { background-position: 38% 50%; }
+}
+
+/* Whole background drifts on a slow 29s circular path, never
+   reversing, never visibly restarting. */
+@keyframes colour-background-sway {
+  0% { transform: scale(1.12) translate3d(1.8%, 0%, 0); }
+  25% { transform: scale(1.12) translate3d(0%, 1.1%, 0); }
+  50% { transform: scale(1.12) translate3d(-1.8%, 0%, 0); }
+  75% { transform: scale(1.12) translate3d(0%, -1.1%, 0); }
+  100% { transform: scale(1.12) translate3d(1.8%, 0%, 0); }
+}
+
+/* How It Works cards: pure colour too. The silk photo is hidden;
+   the visual area carries the same flowing emerald mesh + folds. */
+.hiw-visual img {
+  display: none;
+}
+
+.hiw-visual {
+  background-color: #06231c;
+  background-image:
+    linear-gradient(
+      115deg,
+      rgba(4, 21, 15, 0.2) 0%,
+      rgba(47, 163, 124, 0.16) 46%,
+      rgba(191, 234, 216, 0.2) 56%,
+      rgba(4, 21, 15, 0.2) 100%
+    ),
+    radial-gradient(
+      ellipse 85% 50% at 48% 46%,
+      rgba(47, 163, 124, 0.92),
+      rgba(47, 163, 124, 0) 72%
+    ),
+    radial-gradient(
+      ellipse 75% 62% at 14% 20%,
+      rgba(11, 107, 79, 0.95),
+      rgba(11, 107, 79, 0) 74%
+    ),
+    linear-gradient(135deg, #0b6b4f 0%, #06231c 55%, #04150f 100%);
+  background-size:
+    220% 220%,
+    205% 205%,
+    190% 190%,
+    180% 180%;
+  background-repeat: no-repeat;
+  animation: colour-hiw-flow 19s linear infinite;
+  will-change: background-position;
+}
+
+.hiw-card:nth-child(2) .hiw-visual { animation-delay: -6s; }
+.hiw-card:nth-child(3) .hiw-visual { animation-delay: -10s; }
+.hiw-card:nth-child(4) .hiw-visual { animation-delay: -3s; }
+
+@keyframes colour-hiw-flow {
+  0% { background-position: 40% 50%, 60% 50%, 44% 50%, 55% 50%; }
+  25% { background-position: 50% 42%, 50% 56%, 50% 44%, 50% 54%; }
+  50% { background-position: 60% 50%, 40% 50%, 56% 50%, 45% 50%; }
+  75% { background-position: 50% 58%, 50% 44%, 50% 56%, 50% 46%; }
+  100% { background-position: 40% 50%, 60% 50%, 44% 50%, 55% 50%; }
+}
+
+/* Mobile: same colour waves, slightly slower, still flowing. */
+@media (max-width: 640px) {
+  .hero-stage::before,
+  .hero-countdown::before,
+  .dark-panel--future::before,
+  .open-seat-card::before,
+  .contact-card::before,
+  .signature-footer::before,
+  .not-found-card::before {
+    animation-duration: 21s, 31s;
+  }
+
+  .hero-stage::after,
+  .hero-countdown::after,
+  .dark-panel--future::after,
+  .open-seat-card::after,
+  .contact-card::after,
+  .signature-footer::after,
+  .not-found-card::after {
+    animation-duration: 27s;
+  }
+
+  .hiw-visual {
+    animation-duration: 23s;
+  }
+}
+
+/* Reduced motion: static emerald colour mesh, no flow. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage::before,
+  .hero-countdown::before,
+  .dark-panel--future::before,
+  .open-seat-card::before,
+  .contact-card::before,
+  .signature-footer::before,
+  .not-found-card::before,
+  .hero-stage::after,
+  .hero-countdown::after,
+  .dark-panel--future::after,
+  .open-seat-card::after,
+  .contact-card::after,
+  .signature-footer::after,
+  .not-found-card::after,
+  .hiw-visual {
+    animation: none;
+  }
+
+  .hero-stage::before,
+  .hero-countdown::before,
+  .dark-panel--future::before,
+  .open-seat-card::before,
+  .contact-card::before,
+  .signature-footer::before,
+  .not-found-card::before {
+    transform: scale(1.12);
+    filter: none;
+  }
+}
+
+/* ==================================================================
+   DEEP EMERALD SVG SILK WAVES (2026-12-21, urgent fix).
+   Screenshot verdict: previous mesh was washed-out pale sage.
+   Figma reference: RICH DEEP emerald base, one large defined
+   S-shaped jade wave, bright mint crest edge, deep shadow
+   valleys, high contrast. This override (later = wins) removes
+   the pale mesh: base stays #06231C -> #04150F, bright wave
+   covers ~30% of panel, mint only on the thin crest.
+   Waves flow continuously, seamless linear loops, opposite
+   directions, no alternate/reversal, no start/end visible.
+   ================================================================== */
+.hero-stage,
+.hero-countdown,
+.dark-panel--future,
+.open-seat-card,
+.contact-card,
+.signature-footer,
+.not-found-card {
+  background-color: #04150f;
+  background-image: linear-gradient(135deg, #06231c 0%, #04150f 70%);
+}
+.signature-footer {
+  background-image:
+    linear-gradient(90deg, #0b6b4f, #e3b341 50%, #bfead8),
+    linear-gradient(135deg, #06231c 0%, #04150f 70%);
+  background-size: 100% 3px, 100% 100%;
+  background-position: top left, center;
+  background-repeat: no-repeat;
+}
+
+/* Layer 1: large defined jade wave ribbon (SVG), soft silk blur.
+   Tile 200% wide, position 0% -> 200% = exactly one tile,
+   seamless linear loop left-to-right, 18s. */
+.hero-stage::before,
+.hero-countdown::before,
+.dark-panel--future::before,
+.open-seat-card::before,
+.contact-card::before,
+.signature-footer::before,
+.not-found-card::before {
+  inset: -6%;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232fa37c' stop-opacity='0.95'/%3E%3Cstop offset='0.55' stop-color='%230b6b4f' stop-opacity='0.8'/%3E%3Cstop offset='1' stop-color='%2306231c' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 300 C133 160 267 440 400 300 C533 160 667 440 800 300 C933 160 1067 440 1200 300' fill='none' stroke='url(%23g)' stroke-width='170'/%3E%3C/svg%3E");
+  background-size: 200% 135%;
+  background-repeat: repeat-x;
+  background-position: 0% 50%;
+  opacity: 0.9;
+  filter: blur(10px);
+  transform: scale(1.06);
+  animation: silk-wave-ltr 18s linear infinite;
+  will-change: background-position;
+}
+
+/* Layer 2: bright mint crest edge + deep shadow valley ribbon,
+   flowing right-to-left 26s with a gentle diagonal drift.
+   Crest stays defined (2px blur only). */
+.hero-stage::after,
+.hero-countdown::after,
+.dark-panel--future::after,
+.open-seat-card::after,
+.contact-card::after,
+.signature-footer::after,
+.not-found-card::after {
+  inset: -6%;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='none'%3E%3Cpath d='M0 215 C133 75 267 355 400 215 C533 75 667 355 800 215 C933 75 1067 355 1200 215' fill='none' stroke='%23bfead8' stroke-opacity='0.85' stroke-width='7'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='none'%3E%3Cpath d='M0 410 C133 270 267 550 400 410 C533 270 667 550 800 410 C933 270 1067 550 1200 410' fill='none' stroke='%2304150f' stroke-opacity='0.65' stroke-width='110'/%3E%3C/svg%3E");
+  background-size: 200% 135%, 200% 135%;
+  background-repeat: repeat-x;
+  background-position: 200% 50%, 0% 50%;
+  opacity: 1;
+  filter: blur(2px);
+  animation: silk-wave-rtl 26s linear infinite;
+  will-change: background-position;
+}
+
+@keyframes silk-wave-ltr {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+@keyframes silk-wave-rtl {
+  0% { background-position: 200% 50%, 0% 50%; }
+  50% { background-position: 100% 38%, 100% 62%; }
+  100% { background-position: 0% 50%, 200% 50%; }
+}
+
+/* Stagger so panels never flow in sync; footer calmer. */
+.hero-stage::before { animation-delay: -3s; }
+.hero-stage::after { animation-delay: -7s; }
+.hero-countdown::before { animation-delay: -9s; }
+.hero-countdown::after { animation-delay: -4s; }
+.dark-panel--future::before { animation-delay: -6s; }
+.dark-panel--future::after { animation-delay: -13s; }
+.open-seat-card::before { animation-delay: -12s; }
+.open-seat-card::after { animation-delay: -9s; }
+.contact-card::before { animation-delay: -5s; }
+.contact-card::after { animation-delay: -16s; }
+.signature-footer::before { animation-delay: -8s; opacity: 0.55; }
+.signature-footer::after { animation-delay: -11s; opacity: 0.6; }
+.not-found-card::before { animation-delay: -14s; }
+.not-found-card::after { animation-delay: -6s; }
+
+/* How It Works: same deep base + defined wave, no pale mesh. */
+.hiw-visual {
+  background-color: #04150f;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='none'%3E%3Cpath d='M0 215 C133 75 267 355 400 215 C533 75 667 355 800 215 C933 75 1067 355 1200 215' fill='none' stroke='%23bfead8' stroke-opacity='0.8' stroke-width='8'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232fa37c' stop-opacity='0.95'/%3E%3Cstop offset='0.55' stop-color='%230b6b4f' stop-opacity='0.8'/%3E%3Cstop offset='1' stop-color='%2306231c' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 300 C133 160 267 440 400 300 C533 160 667 440 800 300 C933 160 1067 440 1200 300' fill='none' stroke='url(%23g)' stroke-width='170'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #06231c 0%, #04150f 75%);
+  background-size: 200% 140%, 200% 140%, 100% 100%;
+  background-repeat: repeat-x, repeat-x, no-repeat;
+  animation: silk-wave-rtl 22s linear infinite;
+}
+
+@media (max-width: 640px) {
+  .hero-stage::before, .hero-countdown::before,
+  .dark-panel--future::before, .open-seat-card::before,
+  .contact-card::before, .signature-footer::before,
+  .not-found-card::before { animation-duration: 24s; filter: blur(7px); }
+  .hero-stage::after, .hero-countdown::after,
+  .dark-panel--future::after, .open-seat-card::after,
+  .contact-card::after, .signature-footer::after,
+  .not-found-card::after { animation-duration: 34s; }
+  .hiw-visual { animation-duration: 28s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage::before, .hero-countdown::before,
+  .dark-panel--future::before, .open-seat-card::before,
+  .contact-card::before, .signature-footer::before,
+  .not-found-card::before,
+  .hero-stage::after, .hero-countdown::after,
+  .dark-panel--future::after, .open-seat-card::after,
+  .contact-card::after, .signature-footer::after,
+  .not-found-card::after, .hiw-visual {
+    animation: none;
+  }
+}
+
+/* ==================================================================
+   WEBGL SILK SHADER (2026-12-21).
+   CSS gradient/SVG attempts could not match the Figma banner: the
+   whole panel must be filled with flowing silk folds. A fragment
+   shader canvas (components/SilkBackground.tsx) now paints every
+   dark panel; the previous ::before/::after wave layers are
+   disabled so nothing fights it. Deep emerald gradient stays as
+   the no-WebGL fallback. Content sits above, still and sharp.
+   ================================================================== */
+.hero-stage,
+.hero-countdown,
+.dark-panel--future,
+.open-seat-card,
+.contact-card,
+.signature-footer,
+.not-found-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Fallback (no WebGL): CSS gradient in the shader's colours
+     (shadow #011610, mid #0B5A42, highlight #2E9E76), still
+     showing fold variation, never flat black. */
+  background-color: #011610;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 22% 30%, rgba(46, 158, 118, 0.8), transparent 65%),
+    radial-gradient(ellipse 80% 50% at 82% 72%, rgba(11, 90, 66, 0.9), transparent 65%),
+    linear-gradient(135deg, #0b5a42 0%, #011610 72%);
+}
+
+.silk-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Canvas must stay behind copy even where a blanket child rule
+   lifts panel children to z-index 1. */
+.contact-card > .silk-canvas,
+.hero-countdown > .silk-canvas,
+.not-found-card > .silk-canvas {
+  z-index: 0;
+}
+
+/* Footer silk a touch calmer under the large logo. */
+.signature-footer .silk-canvas {
+  opacity: 0.92;
+}
+
+/* Previous CSS wave layers off. */
+.hero-countdown::before,
+.dark-panel--future::before,
+.open-seat-card::before,
+.contact-card::before,
+.not-found-card::before {
+  content: none;
+  display: none;
+  animation: none;
+}
+
+/* ::after becomes only a whisper of scrim for text contrast,
+   above the silk, below the copy. No wave, no motion. */
+.hero-stage::after,
+.hero-countdown::after,
+.dark-panel--future::after,
+.open-seat-card::after,
+.contact-card::after,
+.signature-footer::after,
+.not-found-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 21, 15, 0.08) 0%,
+    rgba(4, 21, 15, 0) 42%,
+    rgba(4, 21, 15, 0.08) 100%
+  );
+  opacity: 1;
+  filter: none;
+  transform: none;
+  animation: none;
+  pointer-events: none;
+}
+
+/* Hero keeps its inset highlight ring over the silk. */
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  opacity: 1;
+  filter: none;
+  transform: none;
+  animation: none;
+  pointer-events: none;
+}
+
+/* Footer keeps its gold accent strip over the silk. */
+.signature-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  height: 3px;
+  background: linear-gradient(90deg, #0b6b4f, #e3b341 50%, #bfead8);
+  opacity: 1;
+  filter: none;
+  transform: none;
+  animation: none;
+  pointer-events: none;
+}
+
+/* Copy and buttons above the silk. */
+.hero-stage-top,
+.hero-cards,
+.hero-stage-details,
+.dark-panel-content,
+.open-seat-content,
+.contact-card > :not(.silk-canvas),
+.hero-countdown > :not(.silk-canvas),
+.not-found-card > :not(.silk-canvas),
+.signature-footer-main,
+.signature-footer-bottom {
+  position: relative;
+  z-index: 1;
+}
+
+/* How It Works: shader fills the visual layer, photo stays hidden,
+   old animated mesh background off. */
+.hiw-visual {
+  background-color: #011610;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 25% 30%, rgba(46, 158, 118, 0.8), transparent 65%),
+    radial-gradient(ellipse 80% 50% at 80% 75%, rgba(11, 90, 66, 0.9), transparent 65%),
+    linear-gradient(135deg, #0b5a42 0%, #011610 75%);
+  animation: none;
+}
+
+.hiw-visual img {
+  display: none;
+}
+

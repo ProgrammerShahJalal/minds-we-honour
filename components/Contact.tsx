@@ -1,5 +1,6 @@
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { MagneticLink } from "@/components/MagneticLink";
+import { SilkBackground } from "@/components/SilkBackground";
 import { site } from "@/data/site";
 import { Mail } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
@@ -29,6 +30,7 @@ export function Contact() {
       <div className="mx-auto max-w-7xl">
         <div className="contact-frame" data-reveal="card">
           <div className="contact-card">
+            <SilkBackground seed={5} />
             <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16">
               <div>
                 <p className="section-label" data-reveal="text">
@@ -45,7 +47,7 @@ export function Contact() {
                   data-reveal="text"
                   style={{ ["--reveal-delay" as string]: "120ms" }}
                 >
-                  I would love to hear about founders, business owners, and
+                  We would love to hear about founders, business owners, and
                   thoughtful people whose journeys could inspire others. Send a
                   name, a short note, or an introduction.
                 </p>
@@ -103,7 +105,7 @@ export function Contact() {
                   </MagneticLink>
                 </div>
                 <p className="mt-5 max-w-sm text-sm leading-7 text-white/80">
-                  A few lines is enough. I will take it from there.
+                  A few lines is enough. We will take it from there.
                 </p>
               </div>
             </div>

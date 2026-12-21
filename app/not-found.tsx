@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SilkBackground } from "@/components/SilkBackground";
 
 export const metadata: Metadata = {
   title: "Page not found | Minds We Honour",
@@ -11,6 +12,7 @@ export default function NotFound() {
   return (
     <main id="main-content" className="not-found-page">
       <div className="not-found-card">
+        <SilkBackground seed={7} />
         <p className="section-label">Page not found</p>
         <p className="not-found-code" aria-hidden="true">
           404

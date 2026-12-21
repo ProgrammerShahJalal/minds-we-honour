@@ -11,6 +11,7 @@ import {
 import type { IconType } from "react-icons";
 import { ArrowUp } from "lucide-react";
 import { CurrentYear } from "@/components/CurrentYear";
+import { SilkBackground } from "@/components/SilkBackground";
 import Image from "next/image";
 
 const linkedinItems = [
@@ -58,6 +59,7 @@ export function Footer() {
 
   return (
     <footer className="signature-footer">
+      <SilkBackground seed={6} />
       <div className="signature-footer-main">
         <div className="footer-large-logo" data-reveal="text">
           <Image

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { AnimatedHeading } from "@/components/AnimatedHeading";
+import { SilkBackground } from "@/components/SilkBackground";
 import { CalendarDays } from "lucide-react";
 
 const steps = [
@@ -18,7 +19,7 @@ const steps = [
   },
   {
     number: "02",
-    title: "I send the questions in advance",
+    title: "We send the questions in advance",
     text: "You see the topics before we record, so there is nothing to guess.",
     top: "#0b6b4f",
     mid: "#0b6b4f",
@@ -162,6 +163,7 @@ export function HowItWorks() {
                   }}
                 >
                   <div className="hiw-visual" aria-hidden="true">
+                    <SilkBackground seed={11 + index} />
                     {/* Same silk wave on every card, recoloured per step. */}
                     <Image
                       src={step.image}

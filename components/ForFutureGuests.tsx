@@ -1,5 +1,6 @@
 import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { DarkGlowCards } from "@/components/DarkGlowCards";
+import { SilkBackground } from "@/components/SilkBackground";
 import { site } from "@/data/site";
 
 const notes = [
@@ -35,6 +36,7 @@ export function ForFutureGuests() {
       id="future-guests"
       className="dark-panel dark-panel--future relative px-5 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
     >
+      <SilkBackground seed={3} />
       <div className="dark-panel-content mx-auto max-w-7xl text-center">
         <p className="section-label" data-reveal="text">
           For future guests
@@ -62,7 +64,7 @@ export function ForFutureGuests() {
           data-reveal="text"
           style={{ ["--reveal-delay" as string]: "120ms" }}
         >
-          If you have a story, lesson, or journey others can learn from, I would
+          If you have a story, lesson, or journey others can learn from, we would
           be glad to hear it. The format is simple, respectful, and built around
           your comfort.
         </p>
