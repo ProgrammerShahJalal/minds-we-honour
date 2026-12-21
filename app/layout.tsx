@@ -25,6 +25,7 @@ const structuredData = {
       name: site.host.name,
       url: site.url,
       jobTitle: site.host.role,
+      email: site.email,
       image: `${site.url}/md-shah-jalal.jpeg`,
       homeLocation: {
         "@type": "Place",
@@ -45,6 +46,7 @@ const structuredData = {
       name: site.name,
       url: site.url,
       logo: `${site.url}/logo.svg`,
+      email: site.email,
       founder: { "@id": `${site.url}/#person` },
       sameAs: [
         site.socials.linkedin,
@@ -56,6 +58,7 @@ const structuredData = {
         {
           "@type": "ContactPoint",
           contactType: "guest suggestions",
+          email: site.email,
           telephone: site.whatsappNumber,
           availableLanguage: ["en", "bn"],
         },

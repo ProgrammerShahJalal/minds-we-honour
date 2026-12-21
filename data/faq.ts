@@ -37,6 +37,6 @@ export const faq = [
   {
     question: "How can I suggest a guest or take part?",
     answer:
-      "Send us a name and a short note on WhatsApp using the Suggest a Guest button. A few lines is enough.",
+      "Send us a name and a short note using the Suggest a Guest button, or email shah.jalal.ju.bd@gmail.com. A few lines is enough.",
   },
 ] as const;

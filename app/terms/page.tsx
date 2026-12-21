@@ -33,7 +33,7 @@ export default function TermsPage() {
         {
           heading: "Suggesting a guest",
           paragraphs: [
-            "Anyone may suggest a guest on WhatsApp. A name and a short note are enough. Suggesting a guest does not guarantee that the person will be invited, and the host may not be able to reply to every suggestion.",
+            "Anyone may suggest a guest by email or WhatsApp. A name and a short note are enough. Suggesting a guest does not guarantee that the person will be invited, and the host may not be able to reply to every suggestion.",
             "Please only suggest people you genuinely believe would enjoy the conversation, and avoid sharing private contact details of another person without their knowledge.",
           ],
         },
@@ -83,7 +83,7 @@ export default function TermsPage() {
           heading: "This website and external links",
           paragraphs: [
             "The content of this website is provided for general information about the series. Reasonable care is taken to keep it accurate, but details such as dates and guest information may change.",
-            "This website links to external services such as WhatsApp, LinkedIn, Instagram, YouTube, and Facebook. Those services are run by their own providers under their own terms, and Minds We Honour is not responsible for their content or availability.",
+            "This website links to external services such as email, WhatsApp, LinkedIn, Instagram, YouTube, and Facebook. Those services are run by their own providers under their own terms, and Minds We Honour is not responsible for their content or availability.",
           ],
         },
         {

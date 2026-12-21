@@ -1422,6 +1422,11 @@
     white-space: normal;
   }
 
+  .contact-email-icon {
+    background: rgba(11, 107, 79, 0.1);
+    color: #0b6b4f;
+  }
+
   .contact-whatsapp-icon {
     background: rgba(11, 107, 79, 0.1);
     color: #0b6b4f;

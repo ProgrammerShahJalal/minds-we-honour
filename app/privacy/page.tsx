@@ -20,8 +20,8 @@ export default function PrivacyPage() {
         {
           heading: "Information you share with us",
           paragraphs: [
-            "This website has no contact form, no account sign up, and no newsletter form. You only share information if you choose to contact the host on WhatsApp, for example to suggest a guest or to discuss taking part in a conversation.",
-            "Depending on what you send, that may include your name, phone or WhatsApp number, social profile links, and any details you include about yourself or about a guest you are suggesting. Please only share details about another person if you have a good reason to believe they would be comfortable with you passing their name along.",
+            "This website has no contact form, no account sign up, and no newsletter form. You only share information if you choose to contact the host by email or WhatsApp, for example to suggest a guest or to discuss taking part in a conversation.",
+            "Depending on what you send, that may include your name, email address, phone or WhatsApp number, social profile links, and any details you include about yourself or about a guest you are suggesting. Please only share details about another person if you have a good reason to believe they would be comfortable with you passing their name along.",
           ],
         },
         {
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
           heading: "Website hosting and technical information",
           paragraphs: [
             "This website is hosted on Vercel. Like most hosting providers, Vercel may process basic technical information needed to deliver and protect the site, such as IP address, browser type, device information, and request logs. This is handled under Vercel own privacy terms.",
-            "This website does not use analytics tools, advertising trackers, or marketing cookies, and it does not embed third-party social feeds or video players. Links to WhatsApp and social platforms take you to those services, where their own privacy policies apply.",
+            "This website does not use analytics tools, advertising trackers, or marketing cookies, and it does not embed third-party social feeds or video players. Links to email, WhatsApp, and social platforms take you to those services, where their own privacy policies apply.",
           ],
         },
         {
@@ -56,7 +56,7 @@ export default function PrivacyPage() {
           bullets: [
             "Vercel, for website hosting.",
             "Google Meet, for the conversation call itself, when a conversation is arranged.",
-            "WhatsApp, when you choose to contact the host through it.",
+            "Email and WhatsApp, when you choose to contact the host through them.",
             "LinkedIn, Instagram, YouTube, and Facebook, only when an approved clip is published there.",
           ],
           paragraphs: [
