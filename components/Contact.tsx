@@ -2,7 +2,6 @@ import { AnimatedHeading } from "@/components/AnimatedHeading";
 import { MagneticLink } from "@/components/MagneticLink";
 import { SilkBackground } from "@/components/SilkBackground";
 import { site } from "@/data/site";
-import { Mail } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 
 function ArrowIcon() {
@@ -62,20 +61,8 @@ export function Contact() {
                   Get in touch
                 </p>
                 <div className="mt-4 grid gap-3">
-                  <a href={site.mailto} className="host-link">
-                    <span className="host-link-icon contact-email-icon">
-                      <Mail size={20} strokeWidth={1.7} aria-hidden="true" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="host-link-title">Email</span>
-                      <span className="host-link-desc">{site.email}</span>
-                    </span>
-                    <span className="host-link-arrow" aria-hidden="true">
-                      <ArrowIcon />
-                    </span>
-                  </a>
                   <a
-                    href="https://wa.me/8801303856860"
+                    href={site.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="host-link"

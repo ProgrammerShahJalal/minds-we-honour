@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { site } from "@/data/site";
 
 export type LegalSection = {
   heading: string;
@@ -49,8 +48,7 @@ export function LegalPage({ label, title, intro, sections }: LegalPageProps) {
           <section className="legal-section legal-contact">
             <h2>Contact</h2>
             <p>
-              Questions about this page are welcome. Email{" "}
-              <a href={site.mailto}>{site.email}</a> or message on WhatsApp at{" "}
+              Questions about this page are welcome. Message on WhatsApp at{" "}
               <a href="https://wa.me/8801303856860" target="_blank" rel="noopener noreferrer">
                 +880 1303 856 860
               </a>

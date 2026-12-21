@@ -9,12 +9,9 @@ export const site = {
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
-  email: "shah.jalal.ju.bd@gmail.com",
   whatsappNumber: "+8801303856860",
   whatsapp:
     "https://wa.me/8801303856860?text=Hi%20Shah%20Jalal%2C%20I%20would%20like%20to%20suggest%20a%20guest%20for%20Minds%20We%20Honour.",
-  mailto:
-    "mailto:shah.jalal.ju.bd@gmail.com?subject=Guest%20suggestion%20for%20Minds%20We%20Honour",
   host: {
     name: "Md Shah Jalal",
     role: "Software Engineer and Founder, SiteReady",

@@ -19,12 +19,15 @@ export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [topMobileOpen, setTopMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [darkHeader, setDarkHeader] = useState(false);
   const [fireHeader, setFireHeader] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const topPanelRef = useRef<HTMLDivElement>(null);
+  const topMenuButtonRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
 
   useEffect(() => {
@@ -36,6 +39,8 @@ export function Header() {
       setScrolled(isScrolled);
       if (!isScrolled) {
         setMobileOpen(false);
+      } else {
+        setTopMobileOpen(false);
       }
     };
 
@@ -182,6 +187,43 @@ export function Header() {
   }, [mobileOpen]);
 
   useEffect(() => {
+    if (!topMobileOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (
+        topPanelRef.current?.contains(target) ||
+        topMenuButtonRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setTopMobileOpen(false);
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setTopMobileOpen(false);
+        topMenuButtonRef.current?.focus({ preventScroll: true });
+      }
+    };
+
+    const lgQuery = window.matchMedia("(min-width: 1024px)");
+    const handleLgChange = () => {
+      if (lgQuery.matches) setTopMobileOpen(false);
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    lgQuery.addEventListener("change", handleLgChange);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+      lgQuery.removeEventListener("change", handleLgChange);
+    };
+  }, [topMobileOpen]);
+
+  useEffect(() => {
     if (mobileOpen) {
       wasOpenRef.current = true;
       const frame = window.requestAnimationFrame(() => {
@@ -251,7 +293,7 @@ export function Header() {
 
   return (
     <>
-      <header className="border-b border-[#06231c]/8 bg-[#f7f3e8]">
+      <header className="relative z-[70] border-b border-[#06231c]/8 bg-[#f7f3e8]">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2.5 sm:gap-6 sm:px-6 lg:px-8">
           <Link href="/" className="group shrink-0" aria-label="Minds We Honour home">
             <Image
@@ -285,50 +327,86 @@ export function Header() {
             >
               <span className="orbit-button-label">Suggest a Guest</span>
             </a>
-            <details className="group relative lg:hidden">
-              <summary className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-full border border-[#06231c]/15 text-[#16302a] transition-colors duration-200 hover:border-[#06231c]/30 hover:bg-white [&::-webkit-details-marker]:hidden">
-                <span className="sr-only">Open menu</span>
-                <svg
-                  aria-hidden="true"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                >
+            <button
+              ref={topMenuButtonRef}
+              type="button"
+              aria-label={topMobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={topMobileOpen}
+              aria-controls="top-mobile-menu"
+              onClick={() => setTopMobileOpen((open) => !open)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-[#06231c]/12 text-[#16302a] transition-colors duration-200 hover:bg-white/50 lg:hidden"
+            >
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              >
+                {topMobileOpen ? (
+                  <path d="M6 6l12 12M18 6 6 18" />
+                ) : (
                   <path d="M4 7h16M4 12h16M4 17h16" />
-                </svg>
-              </summary>
-              <div className="absolute right-0 top-[calc(100%+0.75rem)] w-56 rounded-2xl border border-[#06231c]/10 bg-white p-3 shadow-[0_12px_40px_rgba(6,35,28,0.08)]">
-                <nav aria-label="Mobile" className="flex flex-col">
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={`rounded-lg px-3 py-3 text-sm font-medium ${
-                        darkHeader
-                          ? "text-white/85 hover:bg-white/10 hover:text-white"
-                          : "text-[#16302a]/80 hover:bg-[#f7f3e8] hover:text-[#16302a]"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                  <a
-                    href={site.whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`orbit-button orbit-button--premium mt-2 sm:hidden ${
-                      darkHeader ? "orbit-button--light" : ""
-                    }`}
-                  >
-                    <span className="orbit-button-label">Suggest a Guest</span>
-                  </a>
-                </nav>
-              </div>
-            </details>
+                )}
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="top-mobile-menu"
+          ref={topPanelRef}
+          className={[
+            "floating-glass-bar absolute left-3 right-3 top-[calc(100%+0.625rem)] z-[70] max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#06231c]/10 p-2 shadow-[0_8px_30px_rgba(6,35,28,0.10)] lg:hidden",
+            "transition-[opacity,transform] duration-[180ms] ease-out motion-reduce:transition-none",
+            topMobileOpen
+              ? "translate-y-0 opacity-100"
+              : "pointer-events-none -translate-y-2 opacity-0",
+          ].join(" ")}
+          aria-hidden={!topMobileOpen}
+          inert={!topMobileOpen ? true : undefined}
+        >
+          <nav
+            aria-label="Mobile"
+            className="flex flex-col divide-y divide-[#06231c]/10"
+          >
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.slice(2);
+
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative flex min-h-12 items-center whitespace-nowrap px-4 text-base font-medium text-[#16302a]/78 hover:bg-white/45 hover:text-[#16302a] ${
+                    isActive ? "font-semibold" : ""
+                  }`}
+                  onClick={() => setTopMobileOpen(false)}
+                >
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 top-1/2 h-5 w-[2px] -translate-y-1/2 rounded-full bg-[#0b6b4f]"
+                    />
+                  )}
+                  <span>{link.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+          <div className="px-1 pb-1 pt-3">
+            <a
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="orbit-button orbit-button--premium"
+              onClick={() => setTopMobileOpen(false)}
+            >
+              <span className="orbit-button-label">Suggest a Guest</span>
+            </a>
           </div>
         </div>
       </header>
@@ -477,7 +555,9 @@ export function Header() {
           </nav>
           <div className="px-1 pb-1 pt-3">
             <a
-              href={site.mailto}
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
               className="orbit-button orbit-button--premium"
               onClick={() => setMobileOpen(false)}
             >
